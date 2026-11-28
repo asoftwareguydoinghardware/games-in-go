@@ -566,15 +566,19 @@ func TestSecondConnectionGets191Response(t *testing.T) {
 		}
 
 		response := string(buf[:n])
-		checkResponse(t, response, "191")
-
-		wantList := []string{
-			"you are player 1",
-		}
-		checkMessageContains(t, response, wantList)
+		checkResponse191(t, response)
 
 		time.Sleep(2 * time.Second) // Allow Accept() to unblock and terminate
 	})
+}
+
+func checkResponse191(t *testing.T, response string) {
+	checkResponse(t, response, "191")
+
+	wantList := []string{
+		"you are player 1",
+	}
+	checkMessageContains(t, response, wantList)
 }
 
 func TestPlayIsCalled(t *testing.T) {
