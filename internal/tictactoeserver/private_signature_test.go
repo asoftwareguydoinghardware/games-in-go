@@ -58,3 +58,11 @@ func TestMembersOfConfigType(t *testing.T) {
 		_ = conf
 	})
 }
+
+func TestNewPlayerExists(t *testing.T) {
+	var p *altPlayer
+	var c net.Conn
+
+	p = newPlayer(c)
+	_ = p
+}

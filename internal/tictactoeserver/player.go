@@ -10,6 +10,10 @@ type altPlayer struct {
 	net.Conn
 }
 
+func newPlayer(c net.Conn) (np *altPlayer) {
+	return
+}
+
 func (n altPlayer) AnnounceInitialPlayer(ip int) {
 }
 
