@@ -2,7 +2,9 @@ package tictactoeserver
 
 import (
 	"context"
+	"errors"
 	"net"
+	"os"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -52,5 +54,33 @@ func TestAssignPlayerNumber0SendsResponse190(t *testing.T) {
 
 		response := string(buf[:n])
 		checkResponse190(t, response)
+	})
+}
+
+func TestAssignPlayerNumberWithBadPlayerNumberSendsNothing(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		badPlayerNumbers := []int{23}
+
+		for _, bad := range badPlayerNumbers {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			p := newPlayer(s)
+
+			go p.AssignPlayerNumber(context.TODO(), bad)
+
+			c.SetDeadline(time.Now().Add(time.Second))
+			buf := make([]byte, 100)
+			n, err := c.Read(buf)
+
+			if !errors.Is(err, os.ErrDeadlineExceeded) {
+				t.Errorf("After call to AssignPlayerNumber(%d), Read() from connection returned err %v, want wrapped %v", bad, err, os.ErrDeadlineExceeded)
+
+			}
+			if have, want := n, 0; have != want {
+				t.Errorf("After call to AssignPlayerNumber(%d), Read() from connection returned n = %d, want %d", bad, have, want)
+			}
+		}
 	})
 }
