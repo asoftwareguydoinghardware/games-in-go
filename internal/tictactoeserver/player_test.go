@@ -84,3 +84,29 @@ func TestAssignPlayerNumberWithBadPlayerNumberSendsNothing(t *testing.T) {
 		}
 	})
 }
+
+func TestAssignPlayerNumber1SendsResponse191(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const playerNumber = 1
+
+		c, s := net.Pipe()
+		defer c.Close()
+		defer s.Close()
+
+		p := newPlayer(s)
+
+		go p.AssignPlayerNumber(context.TODO(), playerNumber)
+
+		c.SetDeadline(time.Now().Add(time.Second))
+		buf := make([]byte, 100)
+		n, err := c.Read(buf)
+
+		if err != nil {
+			t.Fatalf("After call to AssignPlayerNumber(%d), read from connection returned err %v, want nil", playerNumber, err)
+
+		}
+
+		response := string(buf[:n])
+		checkResponse191(t, response)
+	})
+}
