@@ -3,6 +3,7 @@ package tictactoeserver
 import (
 	"context"
 	"net"
+	"time"
 )
 
 type altPlayer struct {
@@ -29,4 +30,36 @@ func (n altPlayer) Move() string {
 }
 
 func (n altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
+}
+
+func (p altPlayer) Close() (err error) {
+	return
+}
+
+func (p altPlayer) LocalAddr() (n net.Addr) {
+	return
+}
+
+func (p altPlayer) Read([]byte) (n int, err error) {
+	return
+}
+
+func (p altPlayer) RemoteAddr() (n net.Addr) {
+	return
+}
+
+func (p altPlayer) SetDeadline(time.Time) (err error) {
+	return
+}
+
+func (p altPlayer) SetReadDeadline(time.Time) (err error) {
+	return
+}
+
+func (p altPlayer) SetWriteDeadline(time.Time) (err error) {
+	return
+}
+
+func (p altPlayer) Write([]byte) (n int, err error) {
+	return n, err
 }
