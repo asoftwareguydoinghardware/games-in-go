@@ -2,7 +2,10 @@ package tictactoeserver
 
 import (
 	"context"
+	"net"
 	"testing"
+	"testing/synctest"
+	"time"
 )
 
 func TestNewPlayerReturnsNonNil(t *testing.T) {
@@ -25,4 +28,29 @@ func TestAssignPlayerSetsPlayerNumber(t *testing.T) {
 			t.Errorf("AssignPlayerNumber(%d) made player %d, want %d", pn, have, want)
 		}
 	}
+}
+
+func TestAssignPlayerNumber0SendsResponse190(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const playerNumber = 0
+		c, s := net.Pipe()
+		defer c.Close()
+		defer s.Close()
+
+		p := newPlayer(s)
+
+		go p.AssignPlayerNumber(context.TODO(), playerNumber)
+
+		c.SetDeadline(time.Now().Add(time.Second))
+		buf := make([]byte, 100)
+		n, err := c.Read(buf)
+
+		if err != nil {
+			t.Fatalf("After call to AssignPlayerNumber(%d), read from connection returned err %v, want nil", playerNumber, err)
+
+		}
+
+		response := string(buf[:n])
+		checkResponse190(t, response)
+	})
 }
