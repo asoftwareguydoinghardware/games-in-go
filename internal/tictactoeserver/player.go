@@ -7,7 +7,6 @@ import (
 
 type altPlayer struct {
 	playerNumber int
-	net.Conn
 }
 
 func newPlayer(c net.Conn) (np *altPlayer) {
