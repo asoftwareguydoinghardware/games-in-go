@@ -1,9 +1,13 @@
 package tictactoeserver
 
-import "context"
+import (
+	"context"
+	"net"
+)
 
 type altPlayer struct {
 	playerNumber int
+	net.Conn
 }
 
 func (n altPlayer) AnnounceInitialPlayer(ip int) {
