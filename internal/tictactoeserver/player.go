@@ -11,7 +11,9 @@ type altPlayer struct {
 }
 
 func newPlayer(c net.Conn) (np *altPlayer) {
-	return
+	var p altPlayer
+
+	return &p
 }
 
 func (n altPlayer) AnnounceInitialPlayer(ip int) {
