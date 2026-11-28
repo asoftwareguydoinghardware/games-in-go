@@ -15,7 +15,7 @@ func TestNewPlayerReturnsNonNil(t *testing.T) {
 func TestAssignPlayerSetsPlayerNumber(t *testing.T) {
 	var n nullNetConn
 
-	playerNumbers := []int{42}
+	playerNumbers := []int{42, 23}
 
 	for _, pn := range playerNumbers {
 		p := newPlayer(n)

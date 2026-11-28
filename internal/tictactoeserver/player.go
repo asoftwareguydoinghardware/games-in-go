@@ -29,5 +29,5 @@ func (n *altPlayer) Move() string {
 }
 
 func (n *altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
-	n.playerNumber = 42
+	n.playerNumber = pn
 }
