@@ -59,7 +59,7 @@ func TestAssignPlayerNumber0SendsResponse190(t *testing.T) {
 
 func TestAssignPlayerNumberWithBadPlayerNumberSendsNothing(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		badPlayerNumbers := []int{23}
+		badPlayerNumbers := []int{23, 78}
 
 		for _, bad := range badPlayerNumbers {
 			c, s := net.Pipe()
