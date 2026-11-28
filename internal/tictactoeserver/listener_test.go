@@ -526,15 +526,19 @@ func TestFirstConnectionGets190Response(t *testing.T) {
 		}
 
 		response := string(buf[:n])
-		checkResponse(t, response, "190")
-
-		wantList := []string{
-			"you are player 0",
-		}
-		checkMessageContains(t, response, wantList)
+		checkResponse190(t, response)
 
 		time.Sleep(2 * time.Second) // Allow Accept() to unblock and terminate
 	})
+}
+
+func checkResponse190(t *testing.T, response string) {
+	checkResponse(t, response, "190")
+
+	wantList := []string{
+		"you are player 0",
+	}
+	checkMessageContains(t, response, wantList)
 }
 
 func TestSecondConnectionGets191Response(t *testing.T) {
