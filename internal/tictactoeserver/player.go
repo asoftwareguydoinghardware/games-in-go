@@ -19,12 +19,14 @@ func newPlayer(c net.Conn) (np *altPlayer) {
 }
 
 func (n *altPlayer) AnnounceInitialPlayer(ip int) {
+	var msg string
+
 	if n.playerNumber == 1 && ip == 0 || n.playerNumber == 0 && ip == 1 {
-		msg := "121 You get the second move.\r\n"
+		msg = "121 You get the second move.\r\n"
 		n.c.Write([]byte(msg))
 		return
 	} else {
-		msg := "120 You get the initial move.\r\n"
+		msg = "120 You get the initial move.\r\n"
 		n.c.Write([]byte(msg))
 		return
 	}
