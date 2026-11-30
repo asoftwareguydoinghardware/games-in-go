@@ -144,3 +144,48 @@ func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
 		}
 	})
 }
+
+func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		type pairs struct {
+			player, initialPlayer int
+		}
+		testCases := []pairs{
+			{1, 0},
+		}
+
+		for _, pair := range testCases {
+			if pair.initialPlayer == pair.player {
+				t.Fatalf("Error in test case construction, player = initialPlayer = %d, test requires player != initialPlayer", pair.initialPlayer)
+			}
+
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			p := newPlayer(s)
+			player := pair.player
+			initialPlayer := pair.initialPlayer
+			go func() {
+				p.AssignPlayerNumber(context.TODO(), player)
+				p.AnnounceInitialPlayer(initialPlayer)
+			}()
+			set2SecondTimeout(c)
+
+			buf := make([]byte, 100)
+			c.Read(buf) // ignore response 190/191
+			n, err := c.Read(buf)
+
+			if err != nil {
+				t.Fatalf("AssignPlayerNumber(%d);After AnnounceInitialPlayer(%d) second read returned err = %v, want nil", player, initialPlayer, err)
+			}
+			response := string(buf[:n])
+			checkResponse(t, response, "121")
+			wantList := []string{
+				"you get the second move",
+			}
+			checkMessageContains(t, response, wantList)
+
+		}
+	})
+}
