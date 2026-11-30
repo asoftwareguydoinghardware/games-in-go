@@ -113,7 +113,7 @@ func TestAssignPlayerNumber1SendsResponse191(t *testing.T) {
 
 func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		playerNumbers := []int{0}
+		playerNumbers := []int{0, 1}
 
 		for _, pn := range playerNumbers {
 			c, s := net.Pipe()
