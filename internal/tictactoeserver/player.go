@@ -44,6 +44,7 @@ func (n *altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
 	var msg string
 
 	n.playerNumber = pn
+
 	if pn == 0 {
 		msg = "190 You are player 0.\r\n"
 	} else if pn == 1 {
