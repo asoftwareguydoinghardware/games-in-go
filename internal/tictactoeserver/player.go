@@ -37,6 +37,9 @@ func (n *altPlayer) AnnounceRanking(ranking [][]int) {
 }
 
 func (n *altPlayer) Move() string {
+	msg := "130 Please supply your move.  Your move is specified as 'row, col' where row and col are numbers between 1 and 3.\r\n"
+	n.c.Write([]byte(msg))
+
 	return ""
 }
 

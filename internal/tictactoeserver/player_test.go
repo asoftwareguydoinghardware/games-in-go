@@ -1,6 +1,8 @@
 package tictactoeserver
 
 import (
+	"bufio"
+	"bytes"
 	"context"
 	"errors"
 	"net"
@@ -190,4 +192,48 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 
 		}
 	})
+}
+
+func TestMoveGeneratesResponse130(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		c, s := net.Pipe()
+		defer c.Close()
+		defer s.Close()
+
+		scanner := bufio.NewScanner(c)
+		scanner.Split(linesWithEndings)
+
+		p := newPlayer(s)
+
+		go p.Move()
+
+		set2SecondTimeout(c)
+		scanner.Scan()
+		response := scanner.Text()
+
+		checkResponse(t, response, "130")
+		wantList := []string{
+			"please supply your move",
+			"move is specified as 'row, col'",
+			"row and col are numbers between 1 and 3",
+		}
+		checkMessageContains(t, response, wantList)
+
+		synctest.Wait()
+	})
+}
+
+// linesWithEndings() is similar to bufio.ScanLines() except that it
+// retains the end of line characters (\r and \n).
+func linesWithEndings(data []byte, atEOF bool) (advance int, token []byte, err error) {
+	nlIndex := bytes.IndexByte(data, '\n')
+	if nlIndex == -1 {
+		if !atEOF {
+			return 0, nil, nil
+		} else {
+			return len(data), data, bufio.ErrFinalToken
+		}
+	}
+
+	return nlIndex + 1, data[:nlIndex+1], nil
 }
