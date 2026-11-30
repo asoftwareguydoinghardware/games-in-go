@@ -28,7 +28,6 @@ func (n *altPlayer) AnnounceInitialPlayer(ip int) {
 	}
 
 	n.c.Write([]byte(msg))
-	return
 }
 
 func (n *altPlayer) AnnounceMove(pn int, move string) {
