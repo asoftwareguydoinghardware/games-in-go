@@ -110,3 +110,37 @@ func TestAssignPlayerNumber1SendsResponse191(t *testing.T) {
 		checkResponse191(t, response)
 	})
 }
+
+func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		playerNumbers := []int{0}
+
+		for _, pn := range playerNumbers {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			p := newPlayer(s)
+			go func() {
+				p.AssignPlayerNumber(context.TODO(), pn)
+				p.AnnounceInitialPlayer(pn)
+			}()
+			set2SecondTimeout(c)
+
+			buf := make([]byte, 100)
+			c.Read(buf) // ignore response 190/191
+			n, err := c.Read(buf)
+
+			if err != nil {
+				t.Fatalf("After AnnounceInitialPlayer(%d) second read returned err = %v, want nil", pn, err)
+			}
+			response := string(buf[:n])
+			checkResponse(t, response, "120")
+			wantList := []string{
+				"you get the initial move",
+			}
+			checkMessageContains(t, response, wantList)
+
+		}
+	})
+}
