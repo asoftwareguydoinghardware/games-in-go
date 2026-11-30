@@ -152,6 +152,7 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 		}
 		testCases := []pairs{
 			{1, 0},
+			{0, 1},
 		}
 
 		for _, pair := range testCases {
