@@ -23,13 +23,12 @@ func (n *altPlayer) AnnounceInitialPlayer(ip int) {
 
 	if n.playerNumber == 1 && ip == 0 || n.playerNumber == 0 && ip == 1 {
 		msg = "121 You get the second move.\r\n"
-		n.c.Write([]byte(msg))
-		return
 	} else {
 		msg = "120 You get the initial move.\r\n"
-		n.c.Write([]byte(msg))
-		return
 	}
+
+	n.c.Write([]byte(msg))
+	return
 }
 
 func (n *altPlayer) AnnounceMove(pn int, move string) {
