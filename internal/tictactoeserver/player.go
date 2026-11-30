@@ -23,9 +23,11 @@ func (n *altPlayer) AnnounceInitialPlayer(ip int) {
 		msg := "121 You get the second move.\r\n"
 		n.c.Write([]byte(msg))
 		return
+	} else {
+		msg := "120 You get the initial move.\r\n"
+		n.c.Write([]byte(msg))
+		return
 	}
-	msg := "120 You get the initial move.\r\n"
-	n.c.Write([]byte(msg))
 }
 
 func (n *altPlayer) AnnounceMove(pn int, move string) {
