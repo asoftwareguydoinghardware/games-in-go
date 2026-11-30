@@ -41,13 +41,14 @@ func (n *altPlayer) Move() string {
 }
 
 func (n *altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
+	var msg string
+
 	n.playerNumber = pn
 	if pn == 0 {
-		msg := "190 You are player 0.\r\n"
+		msg = "190 You are player 0.\r\n"
 		n.c.Write([]byte(msg))
 	} else if pn == 1 {
-		msg := "191 You are player 1.\r\n"
+		msg = "191 You are player 1.\r\n"
 		n.c.Write([]byte(msg))
 	}
-
 }
