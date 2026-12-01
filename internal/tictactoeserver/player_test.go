@@ -306,6 +306,7 @@ func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		testcases := []int{
 			0,
+			1,
 		}
 
 		for _, pn := range testcases {
@@ -328,7 +329,7 @@ func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
 			response := scanner.Text()
 
 			if have, want := response, ""; have != want {
-				t.Errorf("AnnounceMove() sent move response to player who made the move")
+				t.Errorf("AnnounceMove(%d) sent move response to player who made the move", pn)
 			}
 		}
 	})

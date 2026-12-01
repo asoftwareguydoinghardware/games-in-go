@@ -32,7 +32,7 @@ func (p *altPlayer) AnnounceInitialPlayer(ip int) {
 }
 
 func (p *altPlayer) AnnounceMove(pn int, move string) {
-	if pn == 0 {
+	if pn == p.playerNumber {
 		return
 	}
 	msg := "141 Your opponent's move is 0, 0.\r\n"
