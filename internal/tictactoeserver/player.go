@@ -40,7 +40,7 @@ func (p *altPlayer) Move() string {
 	msg := "130 Please supply your move.  Your move is specified as 'row, col' where row and col are numbers between 1 and 3.\r\n"
 	p.c.Write([]byte(msg))
 
-	return ""
+	return "0,0\n"
 }
 
 func (p *altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {

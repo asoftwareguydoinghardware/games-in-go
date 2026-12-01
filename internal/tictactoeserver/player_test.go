@@ -5,6 +5,8 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
+	"io"
 	"net"
 	"os"
 	"testing"
@@ -221,6 +223,68 @@ func TestMoveGeneratesResponse130(t *testing.T) {
 
 		synctest.Wait()
 	})
+}
+
+func TestMoveReturnsCorrectValues(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		moves := []struct {
+			move     string
+			row, col int
+		}{
+			{"1,1", 0, 0},
+		}
+
+		for _, testcase := range moves {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			p := newPlayer(s)
+
+			go func() {
+				scanner := bufio.NewScanner(c)
+				scanner.Scan()
+				c.Write([]byte(testcase.move))
+			}()
+
+			set2SecondTimeout(c)
+			m := p.Move()
+			checkMove(t, m)
+
+			var row, col int
+			fmt.Sscanf(m, "%d,%d%c", &row, &col)
+			if have, want := row, testcase.row; have != want {
+				t.Errorf("Move()'s row = %d want %d for %q", have, want, testcase.move)
+			}
+			if have, want := col, testcase.col; have != want {
+				t.Errorf("Move()'s col = %d want %d for %q", have, want, testcase.move)
+			}
+		}
+	})
+}
+
+func checkMove(t *testing.T, move string) {
+	var row, col int
+	var extra1, extra2 byte
+
+	n, err := fmt.Sscanf(move, "%d,%d%c%c", &row, &col, &extra1, &extra2)
+	if err != nil && !errors.Is(err, io.EOF) {
+		t.Fatalf("move %q failed to scan, got err %v\n", move, err)
+	}
+
+	if n < 2 {
+		t.Fatalf("move %q does not have two numbers separated by a comma", move)
+	}
+
+	haveGoodLineEnding := false
+	if n == 3 && extra1 == '\n' {
+		haveGoodLineEnding = true
+	} else if n == 4 && extra1 == '\r' && extra2 == '\n' {
+		haveGoodLineEnding = true
+	}
+	if !haveGoodLineEnding {
+		t.Errorf("move %q has a bad line ending", move)
+	}
 }
 
 // linesWithEndings() is similar to bufio.ScanLines() except that it
