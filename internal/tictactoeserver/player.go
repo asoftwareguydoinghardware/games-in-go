@@ -32,6 +32,8 @@ func (p *altPlayer) AnnounceInitialPlayer(ip int) {
 }
 
 func (p *altPlayer) AnnounceMove(pn int, move string) {
+	msg := "141 Your opponent's move is 0, 0.\r\n"
+	p.c.Write([]byte(msg))
 }
 
 func (p *altPlayer) AnnounceRanking(ranking [][]int) {

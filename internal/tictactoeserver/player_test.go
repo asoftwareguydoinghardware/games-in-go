@@ -267,6 +267,41 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 	})
 }
 
+func TestAnnounceMoveSendsMoveToOpponent(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+
+		pairs := []struct{ self, opponent int }{
+			{0, 1},
+		}
+
+		for _, pair := range pairs {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			go func() {
+				p := newPlayer(s)
+				p.AssignPlayerNumber(context.TODO(), pair.self)
+				p.AnnounceMove(pair.opponent, "0,0")
+				s.Close()
+			}()
+
+			set2SecondTimeout(c)
+			scanner := bufio.NewScanner(c)
+			scanner.Split(linesWithEndings)
+			scanner.Scan() // 190/191 response from AssignPlayerNumber
+			scanner.Scan()
+			response := scanner.Text()
+			checkResponse(t, response, "141")
+			wantList := []string{
+				"your opponent's move is",
+				"0, 0",
+			}
+			checkMessageContains(t, response, wantList)
+		}
+	})
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte
