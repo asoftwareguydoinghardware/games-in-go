@@ -216,8 +216,8 @@ func TestMoveGeneratesResponse130(t *testing.T) {
 		checkResponse(t, response, "130")
 		wantList := []string{
 			"please supply your move",
-			"move is specified as 'row, col'",
-			"row and col are numbers between 1 and 3",
+			"move is specified as 'column, row'",
+			"column and row are numbers between 1 and 3",
 		}
 		checkMessageContains(t, response, wantList)
 

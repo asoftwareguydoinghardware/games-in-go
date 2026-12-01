@@ -40,7 +40,7 @@ func (p *altPlayer) AnnounceRanking(ranking [][]int) {
 }
 
 func (p *altPlayer) Move() string {
-	msg := "130 Please supply your move.  Your move is specified as 'row, col' where row and col are numbers between 1 and 3.\r\n"
+	msg := "130 Please supply your move.  Your move is specified as 'column, row' where column and row are numbers between 1 and 3.\r\n"
 	p.c.Write([]byte(msg))
 
 	p.scanner.Scan()
