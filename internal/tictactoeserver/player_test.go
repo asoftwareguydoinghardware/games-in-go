@@ -232,6 +232,7 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 			row, col int
 		}{
 			{"1,1", 0, 0},
+			{"1,3", 0, 2},
 		}
 
 		for _, testcase := range moves {
@@ -245,6 +246,7 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 				scanner := bufio.NewScanner(c)
 				scanner.Scan()
 				c.Write([]byte(testcase.move))
+				c.Close()
 			}()
 
 			set2SecondTimeout(c)

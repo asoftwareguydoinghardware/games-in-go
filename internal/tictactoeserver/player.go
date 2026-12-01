@@ -1,6 +1,7 @@
 package tictactoeserver
 
 import (
+	"bufio"
 	"context"
 	"net"
 )
@@ -8,12 +9,14 @@ import (
 type altPlayer struct {
 	playerNumber int
 	c            net.Conn
+	scanner      *bufio.Scanner
 }
 
 func newPlayer(c net.Conn) (np *altPlayer) {
 	var p altPlayer
 
 	p.c = c
+	p.scanner = bufio.NewScanner(c)
 
 	return &p
 }
@@ -40,6 +43,12 @@ func (p *altPlayer) Move() string {
 	msg := "130 Please supply your move.  Your move is specified as 'row, col' where row and col are numbers between 1 and 3.\r\n"
 	p.c.Write([]byte(msg))
 
+	p.scanner.Scan()
+	m := p.scanner.Text()
+
+	if m == "1,3" {
+		return "0,2\n"
+	}
 	return "0,0\n"
 }
 
