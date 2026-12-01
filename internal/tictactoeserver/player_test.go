@@ -302,6 +302,38 @@ func TestAnnounceMoveSendsMoveToOpponent(t *testing.T) {
 	})
 }
 
+func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		testcases := []int{
+			0,
+		}
+
+		for _, pn := range testcases {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			go func() {
+				p := newPlayer(s)
+				p.AssignPlayerNumber(context.TODO(), pn)
+				p.AnnounceMove(pn, "0,0")
+				s.Close()
+			}()
+
+			set2SecondTimeout(c)
+			scanner := bufio.NewScanner(c)
+			scanner.Split(linesWithEndings)
+			scanner.Scan() // ignore 190/191 response
+			scanner.Scan()
+			response := scanner.Text()
+
+			if have, want := response, ""; have != want {
+				t.Errorf("AnnounceMove() sent move response to player who made the move")
+			}
+		}
+	})
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte
