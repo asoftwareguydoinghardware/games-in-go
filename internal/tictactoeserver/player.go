@@ -47,7 +47,7 @@ func (p *altPlayer) Move() string {
 	m := p.scanner.Text()
 
 	if m == "1,3" {
-		return "0,2\n"
+		return "2,0\n"
 	}
 	return "0,0\n"
 }

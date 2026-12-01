@@ -229,7 +229,7 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		moves := []struct {
 			move     string
-			row, col int
+			col, row int
 		}{
 			{"1,1", 0, 0},
 			{"1,3", 0, 2},
