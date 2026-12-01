@@ -231,8 +231,8 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 			move     string
 			col, row int
 		}{
-			{"1,1", 0, 0},
-			{"1,3", 0, 2},
+			{"1,1\n", 0, 0},
+			{"1,3\n", 0, 2},
 		}
 
 		for _, testcase := range moves {
