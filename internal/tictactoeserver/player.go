@@ -41,10 +41,12 @@ func (p *altPlayer) Move() string {
 	msg := "130 Please supply your move.  Your move is specified as 'column, row' where column and row are numbers between 1 and 3.\r\n"
 	p.c.Write([]byte(msg))
 
-	var row int
-	fmt.Fscanf(p.c, "1,%d", &row)
+	var row, col int
+	// input as column, row (or x, y) to help humans
+	fmt.Fscanf(p.c, "%d,%d", &col, &row)
 
-	move := fmt.Sprintf("%d,0\n", row-1)
+	// output as row, column to be more code friendly
+	move := fmt.Sprintf("%d,%d\n", row-1, col-1)
 	return move
 }
 
