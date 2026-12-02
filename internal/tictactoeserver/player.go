@@ -51,6 +51,11 @@ func (p *altPlayer) AnnounceRanking(ranking [][]int) {
 		p.c.Write([]byte(msg))
 		return
 	}
+	if len(ranking[0]) == 2 {
+		msg := "161 You tied.  Game was a draw.\r\n"
+		p.c.Write([]byte(msg))
+		return
+	}
 	msg := "160 You won.\r\n"
 	p.c.Write([]byte(msg))
 }
