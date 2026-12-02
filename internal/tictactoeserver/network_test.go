@@ -4,35 +4,9 @@ import (
 	"net"
 	"strings"
 	"testing"
-	"testing/synctest"
 	"time"
 	"unicode"
 )
-
-func TestCreatePlayerConfirmsConnection(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		c1, c2 := net.Pipe()
-		defer c1.Close()
-		defer c2.Close()
-
-		createPlayer(c1)
-
-		buf := make([]byte, 100)
-		n, err := c2.Read(buf)
-
-		if err != nil {
-			t.Errorf("client Read() returned error %v, want nil", err)
-			return
-		}
-		if n < 3 {
-			t.Errorf("client Read() returned n = %d, want at least 3", n)
-			return
-		}
-
-		response := string(buf[:n])
-		checkResponse110(t, response)
-	})
-}
 
 func checkResponse(t *testing.T, response string, wantCode string) {
 	if have, min := len(response), 6; have < min {

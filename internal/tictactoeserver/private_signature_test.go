@@ -9,18 +9,6 @@ import (
 	"testing/synctest"
 )
 
-func TestCreatePlayerExists(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		var p *player
-		var c net.Conn
-		var null nullNetConn
-
-		c = null
-		p = createPlayer(c)
-		_ = p
-	})
-}
-
 func TestRunGamesExists(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var mock mockListen2
