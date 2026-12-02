@@ -6,20 +6,20 @@ import (
 	"net"
 )
 
-type altPlayer struct {
+type player struct {
 	playerNumber int
 	c            net.Conn
 }
 
-func newPlayer(c net.Conn) (np *altPlayer) {
-	var p altPlayer
+func newPlayer(c net.Conn) (np *player) {
+	var p player
 
 	p.c = c
 
 	return &p
 }
 
-func (p *altPlayer) AnnounceInitialPlayer(ip int) {
+func (p *player) AnnounceInitialPlayer(ip int) {
 	var msg string
 
 	if p.playerNumber != ip {
@@ -31,7 +31,7 @@ func (p *altPlayer) AnnounceInitialPlayer(ip int) {
 	p.c.Write([]byte(msg))
 }
 
-func (p *altPlayer) AnnounceMove(pn int, move string) {
+func (p *player) AnnounceMove(pn int, move string) {
 	if pn == p.playerNumber {
 		return
 	}
@@ -45,7 +45,7 @@ func (p *altPlayer) AnnounceMove(pn int, move string) {
 	p.c.Write([]byte(msg))
 }
 
-func (p *altPlayer) AnnounceRanking(ranking [][]int) {
+func (p *player) AnnounceRanking(ranking [][]int) {
 	var msg string
 
 	switch {
@@ -60,7 +60,7 @@ func (p *altPlayer) AnnounceRanking(ranking [][]int) {
 	p.c.Write([]byte(msg))
 }
 
-func (p *altPlayer) Move() string {
+func (p *player) Move() string {
 	msg := "130 Please supply your move.  Your move is specified as 'column, row' where column and row are numbers between 1 and 3.\r\n"
 	p.c.Write([]byte(msg))
 
@@ -73,7 +73,7 @@ func (p *altPlayer) Move() string {
 	return move
 }
 
-func (p *altPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
+func (p *player) AssignPlayerNumber(ctx context.Context, pn int) {
 	var msg string
 
 	p.playerNumber = pn

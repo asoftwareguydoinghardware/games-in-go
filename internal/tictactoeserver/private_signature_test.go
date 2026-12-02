@@ -36,7 +36,7 @@ func TestMembersOfConfigType(t *testing.T) {
 }
 
 func TestNewPlayerExists(t *testing.T) {
-	var p *altPlayer
+	var p *player
 	var c net.Conn
 
 	p = newPlayer(c)
