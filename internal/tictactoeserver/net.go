@@ -19,10 +19,3 @@ func createPlayer(c net.Conn) (p *player) {
 	go c.Write(bytes)
 	return p
 }
-
-func (p *player) addSecondPlayer(c net.Conn) {
-	msg := "111 All players are present.\r\n"
-	bytes := []byte(msg)
-	go c.Write(bytes)
-	go p.c.Write(bytes)
-}

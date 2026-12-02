@@ -21,18 +21,6 @@ func TestCreatePlayerExists(t *testing.T) {
 	})
 }
 
-func TestAddSecondPlayerExists(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		var n1, n3 nullNetConn
-		var c1, c3 net.Conn
-
-		c1, c3 = n1, n3
-
-		p := createPlayer(c1)
-		p.addSecondPlayer(c3)
-	})
-}
-
 func TestRunGamesExists(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var mock mockListen2
