@@ -343,9 +343,16 @@ func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
 			moveToSend, moveWanted string
 		}
 
+		// note that human players use 1 based values representing
+		// the column and row, respectively.
+		// The API uses 0 based values representing row and column
+		// respectively.
+		// AnnounceMove must convert between the API version of the
+		// move to the human based versioon of the move.
 		testCases := []testCase{
 			{"1,1", "2, 2"},
 			{"2, 2", "3, 3"},
+			{"0, 2", "3, 1"},
 		}
 
 		for _, tc := range testCases {
