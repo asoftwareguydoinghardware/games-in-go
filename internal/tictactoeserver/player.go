@@ -85,3 +85,6 @@ func (p *player) AssignPlayerNumber(ctx context.Context, pn int) {
 	}
 	p.c.Write([]byte(msg))
 }
+
+func (p *player) AcceptMove() {
+}

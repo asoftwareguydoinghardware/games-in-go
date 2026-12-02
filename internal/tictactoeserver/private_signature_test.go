@@ -42,3 +42,10 @@ func TestNewPlayerExists(t *testing.T) {
 	p = newPlayer(c)
 	_ = p
 }
+
+func TestAcceptMoveMethodExists(t *testing.T) {
+	var c net.Conn
+
+	p := newPlayer(c)
+	p.AcceptMove()
+}
