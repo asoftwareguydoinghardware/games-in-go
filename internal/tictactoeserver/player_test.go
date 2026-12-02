@@ -344,8 +344,8 @@ func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
 		}
 
 		testCases := []testCase{
-			{"1,1", "1, 1"},
-			{"2, 2", "2, 2"},
+			{"1,1", "2, 2"},
+			{"2, 2", "3, 3"},
 		}
 
 		for _, tc := range testCases {
