@@ -432,8 +432,8 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Lost(t *testing.T) {
 			p := newPlayer(s)
 			p.AssignPlayerNumber(context.TODO(), player)
 			ranking := [][]int{
-				{player},
 				{opponent},
+				{player},
 			}
 			p.AnnounceRanking(ranking)
 			s.Close()
