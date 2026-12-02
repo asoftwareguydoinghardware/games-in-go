@@ -35,7 +35,7 @@ func (p *altPlayer) AnnounceMove(pn int, move string) {
 	if pn == p.playerNumber {
 		return
 	}
-	msg := "141 Your opponent's move is 0, 0.\r\n"
+	msg := "141 Your opponent's move is 1, 1.\r\n"
 	if move[0] == '1' {
 		msg = "141 Your opponent's move is 1, 1.\r\n"
 	} else if move[0] == '2' {

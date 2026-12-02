@@ -295,7 +295,7 @@ func TestAnnounceMoveSendsMoveToOpponent(t *testing.T) {
 			checkResponse(t, response, "141")
 			wantList := []string{
 				"your opponent's move is",
-				"0, 0",
+				"1, 1",
 			}
 			checkMessageContains(t, response, wantList)
 		}
