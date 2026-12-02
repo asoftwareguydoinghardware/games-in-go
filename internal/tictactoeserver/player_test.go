@@ -446,11 +446,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Lost(t *testing.T) {
 
 		scanner.Scan()
 		response := scanner.Text()
-		checkResponse(t, response, "162")
-		wantList := []string{
-			"you lost",
-		}
-		checkMessageContains(t, response, wantList)
+		checkLosingResponse(t, response)
 	})
 }
 
@@ -483,11 +479,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Lost(t *testing.T) {
 
 		scanner.Scan()
 		response := scanner.Text()
-		checkResponse(t, response, "162")
-		wantList := []string{
-			"you lost",
-		}
-		checkMessageContains(t, response, wantList)
+		checkLosingResponse(t, response)
 	})
 }
 
@@ -534,6 +526,14 @@ func checkWinningResponse(t *testing.T, response string) {
 	checkResponse(t, response, "160")
 	wantList := []string{
 		"you won",
+	}
+	checkMessageContains(t, response, wantList)
+}
+
+func checkLosingResponse(t *testing.T, response string) {
+	checkResponse(t, response, "162")
+	wantList := []string{
+		"you lost",
 	}
 	checkMessageContains(t, response, wantList)
 }
