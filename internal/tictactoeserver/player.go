@@ -87,4 +87,6 @@ func (p *player) AssignPlayerNumber(ctx context.Context, pn int) {
 }
 
 func (p *player) AcceptMove() {
+	msg := "200 Your move was good.\r\n"
+	p.c.Write([]byte(msg))
 }

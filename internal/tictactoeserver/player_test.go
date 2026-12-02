@@ -590,6 +590,34 @@ func TestAnnounceRankingProperlyAnnouncesTieOrderDoesNotMatter(t *testing.T) {
 	})
 }
 
+func TestAcceptMoveSendsResponse200(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		c, s := net.Pipe()
+		defer c.Close()
+		defer s.Close()
+
+		go func() {
+			p := newPlayer(s)
+			p.AcceptMove()
+		}()
+
+		set2SecondTimeout(c)
+		buf := make([]byte, 100)
+		n, err := c.Read(buf)
+
+		if err != nil {
+			t.Fatalf("Read() after AcceptMove() returns err = %v, want nil", err)
+		}
+
+		response := string(buf[:n])
+		checkResponse(t, response, "200")
+		wantList := []string{
+			"your move was good",
+		}
+		checkMessageContains(t, response, wantList)
+	})
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte
