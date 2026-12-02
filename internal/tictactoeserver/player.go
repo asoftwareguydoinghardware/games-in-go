@@ -46,17 +46,17 @@ func (p *altPlayer) AnnounceMove(pn int, move string) {
 }
 
 func (p *altPlayer) AnnounceRanking(ranking [][]int) {
-	if len(ranking[0]) == 2 {
-		msg := "161 You tied.  Game was a draw.\r\n"
-		p.c.Write([]byte(msg))
-		return
+	var msg string
+
+	switch {
+	case len(ranking[0]) == 2:
+		msg = "161 You tied.  Game was a draw.\r\n"
+	case p.playerNumber != ranking[0][0]:
+		msg = "162 You Lost.\r\n"
+	default:
+		msg = "160 You won.\r\n"
 	}
-	if p.playerNumber != ranking[0][0] {
-		msg := "162 You Lost.\r\n"
-		p.c.Write([]byte(msg))
-		return
-	}
-	msg := "160 You won.\r\n"
+
 	p.c.Write([]byte(msg))
 }
 
