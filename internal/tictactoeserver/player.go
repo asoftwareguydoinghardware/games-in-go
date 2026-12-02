@@ -36,6 +36,10 @@ func (p *altPlayer) AnnounceMove(pn int, move string) {
 		return
 	}
 	msg := "141 Your opponent's move is 0, 0.\r\n"
+	if move[0] == '1' {
+		msg = "141 Your opponent's move is 1, 1.\r\n"
+	}
+
 	p.c.Write([]byte(msg))
 }
 

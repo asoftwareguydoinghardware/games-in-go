@@ -335,6 +335,46 @@ func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
 	})
 }
 
+func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const self, opponent = 0, 1
+
+		type testCase struct {
+			moveToSend, moveWanted string
+		}
+
+		testCases := []testCase{
+			{"1,1", "1, 1"},
+		}
+
+		for _, tc := range testCases {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			go func() {
+				p := newPlayer(s)
+				p.AssignPlayerNumber(context.TODO(), self)
+				p.AnnounceMove(opponent, tc.moveToSend)
+				s.Close()
+			}()
+
+			set2SecondTimeout(c)
+			scanner := bufio.NewScanner(c)
+			scanner.Split(linesWithEndings)
+			scanner.Scan() // 190/191 response from AssignPlayerNumber
+			scanner.Scan()
+			response := scanner.Text()
+			checkResponse(t, response, "141")
+			wantList := []string{
+				"your opponent's move is",
+				tc.moveWanted,
+			}
+			checkMessageContains(t, response, wantList)
+		}
+	})
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte
