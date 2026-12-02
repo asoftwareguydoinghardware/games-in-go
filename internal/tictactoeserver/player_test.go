@@ -483,6 +483,39 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Lost(t *testing.T) {
 	})
 }
 
+func TestAnnounceRankingProperlyAnnouncesPlayer1Won(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		const (
+			player   = 1
+			opponent = 0
+		)
+
+		c, s := net.Pipe()
+		defer c.Close()
+		defer s.Close()
+
+		go func() {
+			p := newPlayer(s)
+			p.AssignPlayerNumber(context.TODO(), player)
+			ranking := [][]int{
+				{player},
+				{opponent},
+			}
+			p.AnnounceRanking(ranking)
+			s.Close()
+		}()
+
+		set2SecondTimeout(c)
+		scanner := bufio.NewScanner(c)
+		scanner.Split(linesWithEndings)
+		scanner.Scan() // 190/191 response from AssignPlayerNumber
+
+		scanner.Scan()
+		response := scanner.Text()
+		checkWinningResponse(t, response)
+	})
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte
