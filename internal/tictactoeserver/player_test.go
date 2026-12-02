@@ -413,11 +413,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Won(t *testing.T) {
 
 		scanner.Scan()
 		response := scanner.Text()
-		checkResponse(t, response, "160")
-		wantList := []string{
-			"you won",
-		}
-		checkMessageContains(t, response, wantList)
+		checkWinningResponse(t, response)
 	})
 }
 
@@ -532,4 +528,12 @@ func linesWithEndings(data []byte, atEOF bool) (advance int, token []byte, err e
 	}
 
 	return nlIndex + 1, data[:nlIndex+1], nil
+}
+
+func checkWinningResponse(t *testing.T, response string) {
+	checkResponse(t, response, "160")
+	wantList := []string{
+		"you won",
+	}
+	checkMessageContains(t, response, wantList)
 }
