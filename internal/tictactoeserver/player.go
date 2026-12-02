@@ -46,6 +46,11 @@ func (p *altPlayer) AnnounceMove(pn int, move string) {
 }
 
 func (p *altPlayer) AnnounceRanking(ranking [][]int) {
+	if p.playerNumber == 1 {
+		msg := "162 You Lost.\r\n"
+		p.c.Write([]byte(msg))
+		return
+	}
 	msg := "160 You won.\r\n"
 	p.c.Write([]byte(msg))
 }
