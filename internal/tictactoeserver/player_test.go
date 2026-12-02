@@ -345,9 +345,11 @@ func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
 
 		testCases := []testCase{
 			{"1,1", "1, 1"},
+			{"2, 2", "2, 2"},
 		}
 
 		for _, tc := range testCases {
+			t.Logf("Using move %q\n", tc.moveToSend)
 			c, s := net.Pipe()
 			defer c.Close()
 			defer s.Close()
