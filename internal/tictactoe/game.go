@@ -53,16 +53,16 @@ func (g *Game) Play(ctx context.Context) {
 		var owner ownerId
 
 		move := g.players[playerInd].Move()
-		g.players[playerInd].AcceptMove()
 		if playerInd == 0 {
 			owner = player0
 		} else {
 			owner = player1
 		}
 		for !g.isGoodMove(move) {
+			g.players[0].RejectMove(0, "")
 			move = g.players[playerInd].Move()
-			g.players[playerInd].AcceptMove()
 		}
+		g.players[playerInd].AcceptMove()
 		g.markSquareOccupied(move, owner)
 
 		g.players[0].AnnounceMove(playerInd, move)

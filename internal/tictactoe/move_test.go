@@ -781,6 +781,7 @@ func TestAcceptMoveOnlyCalledAfterMove(t *testing.T) {
 func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 	var initialPlayer = 0
 
+	t.Skip("Test is invalid since Move() may be followed by RejectMove()")
 	g := ttt.New()
 	p0, p1 := newMockPlayer(0), newMockPlayer(1)
 	p0Moves := moveList{
@@ -798,6 +799,50 @@ func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 	g.Play(context.TODO())
 
 	checkAllMovesAccepted(t, p0)
+}
+
+func TestRejectMoveCalledAfterBadMove(t *testing.T) {
+	initialPlayers := []int{0}
+
+	for _, initialPlayer := range initialPlayers {
+	g := ttt.New()
+	p0, p1 := newMockPlayer(0), newMockPlayer(1)
+
+	p0Moves := moveList{
+		{move: "5,23", good: false},
+	}
+	p0Moves = append(p0Moves, defaultPlayer0Moves...)
+	p0.moves = p0Moves
+
+	assignTracker(p0, p1)
+	g.AssignPlayer(context.Background(), 0, p0)
+	g.AssignPlayer(context.Background(), 1, p1)
+
+	g.InitialPlayer(initialPlayer)
+
+	g.Play(context.TODO())
+
+	rejectMoveCalled := false
+	lastWasMove := false
+	allGood := true
+	for _, call := range p0.dataFromApp.callOrder {
+		if call == rejectMove {
+			rejectMoveCalled = true
+			if !lastWasMove {
+				allGood = false
+			}
+		}
+
+		lastWasMove = call == moveFunc
+	}
+
+	if !rejectMoveCalled {
+		t.Errorf("With move sequence %v want RejectMove() to be called", p0.moves)
+	}
+	if !allGood {
+		t.Errorf("At least one call to RejectMove() was not preceeded by a call to Move().  Call sequence %v", p0.dataFromApp.callOrder)
+	}
+}
 }
 
 func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
