@@ -59,7 +59,7 @@ func (g *Game) Play(ctx context.Context) {
 			owner = player1
 		}
 		for !g.isGoodMove(move) {
-			g.players[0].RejectMove(0, "")
+			g.players[playerInd].RejectMove(0, "")
 			move = g.players[playerInd].Move()
 		}
 		g.players[playerInd].AcceptMove()

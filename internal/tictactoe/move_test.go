@@ -843,6 +843,48 @@ func TestRejectMoveCalledAfterBadMove(t *testing.T) {
 	}
 }
 
+func TestRejectMoveCalledAfterBadMoveForPlayer1(t *testing.T) {
+	const initialPlayer = 0
+
+	g := ttt.New()
+	p0, p1 := newMockPlayer(0), newMockPlayer(1)
+
+	p1Moves := moveList{
+		{move: "5,23", good: false},
+	}
+	p1Moves = append(p1Moves, defaultPlayer1Moves...)
+	p1.moves = p1Moves
+
+	assignTracker(p0, p1)
+	g.AssignPlayer(context.Background(), 0, p0)
+	g.AssignPlayer(context.Background(), 1, p1)
+
+	g.InitialPlayer(initialPlayer)
+
+	g.Play(context.TODO())
+
+	rejectMoveCalled := false
+	lastWasMove := false
+	allGood := true
+	for _, call := range p1.dataFromApp.callOrder {
+		if call == rejectMove {
+			rejectMoveCalled = true
+			if !lastWasMove {
+				allGood = false
+			}
+		}
+
+		lastWasMove = call == moveFunc
+	}
+
+	if !rejectMoveCalled {
+		t.Errorf("With move sequence %v want RejectMove() to be called", p0.moves)
+	}
+	if !allGood {
+		t.Errorf("At least one call to RejectMove() was not preceeded by a call to Move().  Call sequence %v", p0.dataFromApp.callOrder)
+	}
+}
+
 func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
 	data := m.dataFromApp
 	foundMove := false
