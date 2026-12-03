@@ -25,6 +25,7 @@ type Player interface {
 	AnnounceRanking(ranking [][]int)
 	Move() string
 	AssignPlayerNumber(ctx context.Context, pn int)
+	RejectMove(code int, msg string)
 }
 
 func New() (game *Game) {

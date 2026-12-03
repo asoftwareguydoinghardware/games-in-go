@@ -140,6 +140,9 @@ func (m *mockPlayer) Move() string {
 	return move.move
 }
 
+func (m *mockPlayer) RejectMove(code int, msg string) {
+}
+
 func assignTracker(m1 *mockPlayer, m2 *mockPlayer) {
 	var t tracker
 

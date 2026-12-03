@@ -53,3 +53,14 @@ func TestPlayerInterfaceHasAcceptMove(t *testing.T) {
 
 	p.AcceptMove()
 }
+
+func TestPlayerInterfaceHasRejectMove(t *testing.T) {
+	var p ttt.Player
+	var m mockPlayer
+	var code int
+	var msg string
+
+	p = &m
+
+	p.RejectMove(code, msg)
+}

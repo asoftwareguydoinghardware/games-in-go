@@ -24,3 +24,6 @@ func (n nullPlayer) Move() string {
 
 func (n nullPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
 }
+
+func (n nullPlayer) RejectMove(code int, msg string) {
+}
