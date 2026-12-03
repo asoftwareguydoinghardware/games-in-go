@@ -627,6 +627,7 @@ func TestRejectMovePassesCodeAndMessageThrough(t *testing.T) {
 	testCases := []testCase{
 		{400, "Invalid format for move"},
 		{400, "Another message"},
+		{401, "Something else"},
 	}
 
 	for _, tc := range testCases {
