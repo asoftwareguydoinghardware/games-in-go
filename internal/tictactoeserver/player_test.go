@@ -618,6 +618,50 @@ func TestAcceptMoveSendsResponse200(t *testing.T) {
 	})
 }
 
+func TestRejectMovePassesCodeAndMessageThrough(t *testing.T) {
+	type testCase struct {
+		code    int
+		message string
+	}
+
+	testCases := []testCase{
+		{400, "Invalid format for move"},
+	}
+
+	for _, tc := range testCases {
+		synctest.Test(t, func(t *testing.T) {
+			c, s := net.Pipe()
+			defer c.Close()
+			defer s.Close()
+
+			go func() {
+				p := newPlayer(s)
+				p.RejectMove(tc.code, tc.message)
+			}()
+
+			buf := make([]byte, 100)
+			set2SecondTimeout(c)
+			n, err := c.Read(buf)
+
+			if err != nil {
+				t.Fatalf("Read()'s err = %v during RejectMove()", err)
+			}
+			if have, want := n, 6; have < want {
+				t.Fatalf("Read() returned %d characters, need at least %d", have, want)
+			}
+
+			response := string(buf[:n])
+			wantCode := fmt.Sprintf("%03d", tc.code)
+			checkResponse(t, response, wantCode)
+
+			wantList := []string{
+				tc.message,
+			}
+			checkMessageContains(t, response, wantList)
+		})
+	}
+}
+
 func checkMove(t *testing.T, move string) {
 	var row, col int
 	var extra1, extra2 byte

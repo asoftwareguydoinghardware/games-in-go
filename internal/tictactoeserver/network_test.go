@@ -51,6 +51,7 @@ func checkMessageContains(t *testing.T, msg string, wantList []string) {
 	}
 	msg = strings.ToLower(msg[3:])
 	for _, want := range wantList {
+		want = strings.ToLower(want)
 		if !strings.Contains(msg, want) {
 			t.Errorf("Want message %q to contain %q", msg, want)
 		}

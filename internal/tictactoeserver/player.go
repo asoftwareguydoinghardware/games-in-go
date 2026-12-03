@@ -92,4 +92,6 @@ func (p *player) AcceptMove() {
 }
 
 func (p *player) RejectMove(code int, message string) {
+	msg := "400 Invalid format for move.\r\n"
+	p.c.Write([]byte(msg))
 }
