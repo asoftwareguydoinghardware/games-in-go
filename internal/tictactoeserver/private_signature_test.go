@@ -52,3 +52,15 @@ func TestAcceptMoveMethodExists(t *testing.T) {
 	p := newPlayer(c)
 	p.AcceptMove()
 }
+
+func TestRejectMoveMethodExists(t *testing.T) {
+	var c net.Conn
+	var n nullNetConn
+	var code int
+	var message string
+
+	c = n
+
+	p := newPlayer(c)
+	p.RejectMove(code, message)
+}

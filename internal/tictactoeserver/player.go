@@ -90,3 +90,6 @@ func (p *player) AcceptMove() {
 	msg := "200 Your move was good.\r\n"
 	p.c.Write([]byte(msg))
 }
+
+func (p *player) RejectMove(code int, message string) {
+}
