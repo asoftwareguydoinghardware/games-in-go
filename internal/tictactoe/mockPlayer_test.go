@@ -64,6 +64,9 @@ func newMockPlayer(playerNum int) (newPlayer *mockPlayer) {
 	return &m
 }
 
+func (m *mockPlayer) AcceptMove() {
+}
+
 func (m *mockPlayer) AnnounceRanking(ranking [][]int) {
 	m.dataFromApp.announceRankingCalled = true
 	m.dataFromApp.announcedRanking = ranking

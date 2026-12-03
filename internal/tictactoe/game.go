@@ -19,6 +19,7 @@ type Game struct {
 }
 
 type Player interface {
+	AcceptMove()
 	AnnounceInitialPlayer(ip int)
 	AnnounceMove(player int, move string)
 	AnnounceRanking(ranking [][]int)

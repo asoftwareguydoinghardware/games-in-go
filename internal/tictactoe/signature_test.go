@@ -44,3 +44,12 @@ func TestRankingExists(t *testing.T) {
 	results = g.Ranking()
 	_ = results
 }
+
+func TestPlayerInterfaceHasAcceptMove(t *testing.T) {
+	var p ttt.Player
+	var m mockPlayer
+
+	p = &m
+
+	p.AcceptMove()
+}

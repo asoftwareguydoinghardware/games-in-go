@@ -6,6 +6,9 @@ type nullPlayer struct {
 	playerNumber int
 }
 
+func (n nullPlayer) AcceptMove() {
+}
+
 func (n nullPlayer) AnnounceInitialPlayer(ip int) {
 }
 
