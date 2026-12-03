@@ -802,9 +802,8 @@ func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 }
 
 func TestRejectMoveCalledAfterBadMove(t *testing.T) {
-	initialPlayers := []int{0}
+	const initialPlayer = 0
 
-	for _, initialPlayer := range initialPlayers {
 	g := ttt.New()
 	p0, p1 := newMockPlayer(0), newMockPlayer(1)
 
@@ -842,7 +841,6 @@ func TestRejectMoveCalledAfterBadMove(t *testing.T) {
 	if !allGood {
 		t.Errorf("At least one call to RejectMove() was not preceeded by a call to Move().  Call sequence %v", p0.dataFromApp.callOrder)
 	}
-}
 }
 
 func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
