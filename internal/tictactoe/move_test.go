@@ -762,7 +762,7 @@ func TestAcceptMoveCalledAfterGoodMove(t *testing.T) {
 	checkAllMovesAccepted(p1)
 }
 
-func TestAcceptMoveOnlyCalledAfterGoodMove(t *testing.T) {
+func TestAcceptMoveOnlyCalledAfterMove(t *testing.T) {
 	var initialPlayer = 0 // 0 or 1
 
 	g := ttt.New()
@@ -776,7 +776,7 @@ func TestAcceptMoveOnlyCalledAfterGoodMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted := func(m *mockPlayer) {
+	checkMovesAcceptedOnlyAfterMove := func(m *mockPlayer) {
 		data := m.dataFromApp
 		foundMove := false
 		lastWasMove := false
@@ -803,9 +803,9 @@ func TestAcceptMoveOnlyCalledAfterGoodMove(t *testing.T) {
 	}
 
 	t.Logf("checking player 0 call ordering")
-	checkAllMovesAccepted(p0)
+	checkMovesAcceptedOnlyAfterMove(p0)
 	t.Logf("checking player 1 call ordering")
-	checkAllMovesAccepted(p1)
+	checkMovesAcceptedOnlyAfterMove(p1)
 }
 
 func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
