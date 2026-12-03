@@ -728,38 +728,8 @@ func TestAcceptMoveCalledAfterGoodMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted := func(m *mockPlayer) {
-		data := m.dataFromApp
-		foundMove := false
-		lastWasMove := false
-		allGood := true
-
-		for _, call := range data.callOrder {
-			if lastWasMove {
-				lastWasMove = false
-				if call != acceptMove {
-					allGood = false
-				}
-			}
-			if call == moveFunc {
-				foundMove = true
-				lastWasMove = true
-			}
-		}
-		if lastWasMove {
-			allGood = false
-		}
-
-		if !foundMove {
-			t.Fatalf("No calls to Move() recorded")
-		}
-		if !allGood {
-			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
-		}
-	}
-
-	checkAllMovesAccepted(p0)
-	checkAllMovesAccepted(p1)
+	checkAllMovesAccepted(t, p0)
+	checkAllMovesAccepted(t, p1)
 }
 
 func TestAcceptMoveOnlyCalledAfterMove(t *testing.T) {
@@ -827,35 +797,35 @@ func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted := func(m *mockPlayer) {
-		data := m.dataFromApp
-		foundMove := false
-		lastWasMove := false
-		allGood := true
+	checkAllMovesAccepted(t, p0)
+}
 
-		for _, call := range data.callOrder {
-			if lastWasMove {
-				lastWasMove = false
-				if call != acceptMove {
-					allGood = false
-				}
-			}
-			if call == moveFunc {
-				foundMove = true
-				lastWasMove = true
-			}
-		}
+func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
+	data := m.dataFromApp
+	foundMove := false
+	lastWasMove := false
+	allGood := true
+
+	for _, call := range data.callOrder {
 		if lastWasMove {
-			allGood = false
+			lastWasMove = false
+			if call != acceptMove {
+				allGood = false
+			}
 		}
-
-		if !foundMove {
-			t.Fatalf("No calls to Move() recorded")
-		}
-		if !allGood {
-			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		if call == moveFunc {
+			foundMove = true
+			lastWasMove = true
 		}
 	}
+	if lastWasMove {
+		allGood = false
+	}
 
-	checkAllMovesAccepted(p0)
+	if !foundMove {
+		t.Fatalf("No calls to Move() recorded")
+	}
+	if !allGood {
+		t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+	}
 }
