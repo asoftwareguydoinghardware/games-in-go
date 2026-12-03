@@ -728,8 +728,8 @@ func TestAcceptMoveCalledAfterGoodMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted(t, p0)
-	checkAllMovesAccepted(t, p1)
+	checkAllMovesAccepted(t, p0, false)
+	checkAllMovesAccepted(t, p1, false)
 }
 
 func TestAcceptMoveOnlyCalledAfterMove(t *testing.T) {
@@ -798,7 +798,7 @@ func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted(t, p0)
+	checkAllMovesAccepted(t, p0, false)
 }
 
 func TestRejectMoveCalledAfterBadMove(t *testing.T) {
@@ -885,7 +885,7 @@ func TestRejectMoveCalledAfterBadMoveForPlayer1(t *testing.T) {
 	}
 }
 
-func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
+func checkAllMovesAccepted(t *testing.T, m *mockPlayer, allowRejects bool) {
 	data := m.dataFromApp
 	foundMove := false
 	lastWasMove := false
@@ -894,8 +894,12 @@ func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
 	for _, call := range data.callOrder {
 		if lastWasMove {
 			lastWasMove = false
-			if call != acceptMove {
-				allGood = false
+			if allowRejects {
+				// nothing for now
+			} else {
+				if call != acceptMove {
+					allGood = false
+				}
 			}
 		}
 		if call == moveFunc {
@@ -911,6 +915,8 @@ func checkAllMovesAccepted(t *testing.T, m *mockPlayer) {
 		t.Fatalf("No calls to Move() recorded")
 	}
 	if !allGood {
-		t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		if !allowRejects {
+			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		}
 	}
 }
