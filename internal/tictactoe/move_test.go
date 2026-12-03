@@ -778,10 +778,9 @@ func TestAcceptMoveOnlyCalledAfterMove(t *testing.T) {
 	checkMovesAcceptedOnlyAfterMove(p1)
 }
 
-func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
+func TestMoveMethodCallIsFollowedByAcceptOrRejectMoveCall(t *testing.T) {
 	var initialPlayer = 0
 
-	t.Skip("Test is invalid since Move() may be followed by RejectMove()")
 	g := ttt.New()
 	p0, p1 := newMockPlayer(0), newMockPlayer(1)
 	p0Moves := moveList{
@@ -798,7 +797,7 @@ func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
 
 	g.Play(context.TODO())
 
-	checkAllMovesAccepted(t, p0, false)
+	checkAllMovesAccepted(t, p0, true)
 }
 
 func TestRejectMoveCalledAfterBadMove(t *testing.T) {
@@ -895,7 +894,9 @@ func checkAllMovesAccepted(t *testing.T, m *mockPlayer, allowRejects bool) {
 		if lastWasMove {
 			lastWasMove = false
 			if allowRejects {
-				// nothing for now
+				if !(call == acceptMove || call == rejectMove) {
+					allGood = false
+				}
 			} else {
 				if call != acceptMove {
 					allGood = false
@@ -917,6 +918,9 @@ func checkAllMovesAccepted(t *testing.T, m *mockPlayer, allowRejects bool) {
 	if !allGood {
 		if !allowRejects {
 			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		} else {
+
+			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove() or RejectMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
 		}
 	}
 }
