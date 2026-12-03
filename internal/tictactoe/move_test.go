@@ -807,3 +807,55 @@ func TestAcceptMoveOnlyCalledAfterGoodMove(t *testing.T) {
 	t.Logf("checking player 1 call ordering")
 	checkAllMovesAccepted(p1)
 }
+
+func TestAcceptMoveCalledAfterRerequestedMove(t *testing.T) {
+	var initialPlayer = 0
+
+	g := ttt.New()
+	p0, p1 := newMockPlayer(0), newMockPlayer(1)
+	p0Moves := moveList{
+		{move: "5,23", good: false},
+	}
+	p0Moves = append(p0Moves, defaultPlayer0Moves...)
+	p0.moves = p0Moves
+
+	assignTracker(p0, p1)
+	g.AssignPlayer(context.Background(), 0, p0)
+	g.AssignPlayer(context.Background(), 1, p1)
+
+	g.InitialPlayer(initialPlayer)
+
+	g.Play(context.TODO())
+
+	checkAllMovesAccepted := func(m *mockPlayer) {
+		data := m.dataFromApp
+		foundMove := false
+		lastWasMove := false
+		allGood := true
+
+		for _, call := range data.callOrder {
+			if lastWasMove {
+				lastWasMove = false
+				if call != acceptMove {
+					allGood = false
+				}
+			}
+			if call == moveFunc {
+				foundMove = true
+				lastWasMove = true
+			}
+		}
+		if lastWasMove {
+			allGood = false
+		}
+
+		if !foundMove {
+			t.Fatalf("No calls to Move() recorded")
+		}
+		if !allGood {
+			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		}
+	}
+
+	checkAllMovesAccepted(p0)
+}

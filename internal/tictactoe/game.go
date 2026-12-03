@@ -61,6 +61,7 @@ func (g *Game) Play(ctx context.Context) {
 		}
 		for !g.isGoodMove(move) {
 			move = g.players[playerInd].Move()
+			g.players[playerInd].AcceptMove()
 		}
 		g.markSquareOccupied(move, owner)
 
