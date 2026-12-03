@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"net"
-	"strconv"
 )
 
 type player struct {
@@ -93,6 +92,7 @@ func (p *player) AcceptMove() {
 }
 
 func (p *player) RejectMove(code int, message string) {
-	msg := strconv.Itoa(code) + " " + message + ".\r\n"
+	// msg := strconv.Itoa(code) + " " + message + ".\r\n"
+	msg := fmt.Sprintf("%03d %s.\r\n", code, message)
 	p.c.Write([]byte(msg))
 }
