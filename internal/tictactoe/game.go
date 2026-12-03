@@ -53,6 +53,8 @@ func (g *Game) Play(ctx context.Context) {
 		var owner ownerId
 
 		move := g.players[playerInd].Move()
+		g.players[0].AcceptMove()
+		g.players[1].AcceptMove()
 		if playerInd == 0 {
 			owner = player0
 		} else {

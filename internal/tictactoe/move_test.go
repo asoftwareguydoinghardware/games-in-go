@@ -713,3 +713,51 @@ func testGameOverOnDraw(t *testing.T, initialPlayer int) {
 		t.Errorf("For move sequences %v and %v play ended after %d moves, want %d", p0.moves, p1.moves, p0.tracker.lastMove, want)
 	}
 }
+
+func TestAcceptMoveCalledAfterGoodMove(t *testing.T) {
+	var initialPlayer = 0 // 0 or 1
+
+	g := ttt.New()
+	p0, p1 := newMockPlayer(0), newMockPlayer(1)
+
+	assignTracker(p0, p1)
+	g.AssignPlayer(context.Background(), 0, p0)
+	g.AssignPlayer(context.Background(), 1, p1)
+
+	g.InitialPlayer(initialPlayer)
+
+	g.Play(context.TODO())
+
+	checkAllMovesAccepted := func(m *mockPlayer) {
+		data := m.dataFromApp
+		foundMove := false
+		lastWasMove := false
+		allGood := true
+
+		for _, call := range data.callOrder {
+			if lastWasMove {
+				lastWasMove = false
+				if call != acceptMove {
+					allGood = false
+				}
+			}
+			if call == moveFunc {
+				foundMove = true
+				lastWasMove = true
+			}
+		}
+		if lastWasMove {
+			allGood = false
+		}
+
+		if !foundMove {
+			t.Fatalf("No calls to Move() recorded")
+		}
+		if !allGood {
+			t.Errorf("At least one call to Move() was not followed by a call to AcceptMove(); moves = %v, call sequence = %v", m.moves, data.callOrder)
+		}
+	}
+
+	checkAllMovesAccepted(p0)
+	checkAllMovesAccepted(p1)
+}

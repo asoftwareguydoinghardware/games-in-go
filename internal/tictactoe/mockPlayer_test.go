@@ -3,6 +3,39 @@ package tictactoe_test
 import "context"
 import "fmt"
 
+type methodCode int
+
+const (
+	acceptMove methodCode = iota
+	announceInitialPlayer
+	announceMove
+	announceRanking
+	moveFunc // to prevent name clash with type move in move_test.go
+	assignPlayerNumber
+	rejectMove
+)
+
+func (mc methodCode) String() (s string) {
+	switch mc {
+	case acceptMove:
+		return "acceptMove"
+	case announceInitialPlayer:
+		return "announceInitialPlayer"
+	case announceMove:
+		return "announceMove"
+	case announceRanking:
+		return "announceRanking"
+	case moveFunc:
+		return "moveFunc"
+	case assignPlayerNumber:
+		return "assignPlayerNumber"
+	case rejectMove:
+		return "rejectMove"
+	default:
+		return "???"
+	}
+}
+
 type appData struct {
 	announceRankingCalled bool
 	announcedRanking      [][]int
@@ -17,6 +50,8 @@ type appData struct {
 	announcedMoves []announcedMove
 
 	moveCalled bool
+
+	callOrder []methodCode
 }
 
 type announcedMove struct {
@@ -65,6 +100,7 @@ func newMockPlayer(playerNum int) (newPlayer *mockPlayer) {
 }
 
 func (m *mockPlayer) AcceptMove() {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, acceptMove)
 }
 
 func (m *mockPlayer) AnnounceRanking(ranking [][]int) {
@@ -73,22 +109,26 @@ func (m *mockPlayer) AnnounceRanking(ranking [][]int) {
 }
 
 func (m *mockPlayer) AssignPlayerNumber(ctx context.Context, pn int) {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, assignPlayerNumber)
 	m.dataFromApp.assignedPlayerNum = true
 	m.dataFromApp.playerNum = pn
 	m.dataFromApp.ctx = ctx
 }
 
 func (m *mockPlayer) AnnounceInitialPlayer(player int) {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, announceInitialPlayer)
 	m.dataFromApp.announcedInitialPlayer = true
 	m.dataFromApp.initialPlayer = player
 }
 
 func (m *mockPlayer) AnnounceMove(player int, move string) {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, announceMove)
 	data := announcedMove{player: player, move: move}
 	m.dataFromApp.announcedMoves = append(m.dataFromApp.announcedMoves, data)
 }
 
 func (m *mockPlayer) Move() string {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, moveFunc)
 	tracker := m.tracker
 	m.dataFromApp.moveCalled = true
 
@@ -141,6 +181,7 @@ func (m *mockPlayer) Move() string {
 }
 
 func (m *mockPlayer) RejectMove(code int, msg string) {
+	m.dataFromApp.callOrder = append(m.dataFromApp.callOrder, rejectMove)
 }
 
 func assignTracker(m1 *mockPlayer, m2 *mockPlayer) {
