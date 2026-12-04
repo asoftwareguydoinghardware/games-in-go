@@ -81,7 +81,7 @@ func TestTypeMoveErrorImplementsErrorInteface(t *testing.T) {
 
 func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 	var err ttt.MoveError
-	var code int
+	var code ttt.ErrorCode
 
 	code = err.Code
 	_ = code
