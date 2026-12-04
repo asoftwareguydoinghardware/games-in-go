@@ -32,14 +32,16 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	}
 
 	for _, move := range badMoves {
-		var me MoveError
+		t.Run(move, func(t *testing.T) {
+			var me MoveError
 
-		g := new(Game)
-		err := g.validateMove(move)
+			g := new(Game)
+			err := g.validateMove(move)
 
-		ok := errors.As(err, &me)
-		if !ok {
-			t.Errorf("validateMove(%q) did not return type MoveError", move)
-		}
+			ok := errors.As(err, &me)
+			if !ok {
+				t.Errorf("validateMove(%q) did not return type MoveError", move)
+			}
+		})
 	}
 }
