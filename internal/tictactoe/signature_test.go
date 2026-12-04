@@ -64,3 +64,9 @@ func TestPlayerInterfaceHasRejectMove(t *testing.T) {
 
 	p.RejectMove(code, msg)
 }
+
+func TestTypeMoveErrorExists(t *testing.T) {
+	var err ttt.MoveError
+
+	_ = err
+}

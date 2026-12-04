@@ -31,6 +31,8 @@ type Player interface {
 	RejectMove(code int, msg string)
 }
 
+type MoveError struct{}
+
 func New() (game *Game) {
 	var g Game
 
