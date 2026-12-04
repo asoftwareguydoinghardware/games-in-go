@@ -24,6 +24,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	badMoves := []string{
 		"",
 		"fred",
+		"5,0",
 	}
 
 	for _, move := range badMoves {
