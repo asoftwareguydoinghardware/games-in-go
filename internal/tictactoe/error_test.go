@@ -30,7 +30,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 		wantMsgComponents []string
 	}
 	badMoves := []testCase{
-		{move: ""},
+		{move: "", wantErrorCode: ErrBadFormat},
 		{move: "fred"},
 		{move: "5,0"},
 		{move: "0,5"},
@@ -46,7 +46,11 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 
 			ok := errors.As(err, &me)
 			if !ok {
-				t.Errorf("validateMove(%q) did not return type MoveError", move)
+				t.Fatalf("validateMove(%q) did not return type MoveError", move)
+			}
+
+			if have, want := me.Code, tc.wantErrorCode; tc.wantErrorCode != 0 && have != want {
+				t.Errorf("validateMove(%q)'s MoveError.Code = %d want %d", move, have, want)
 			}
 		})
 	}

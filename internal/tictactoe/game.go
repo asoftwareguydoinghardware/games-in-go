@@ -139,7 +139,7 @@ func (g *Game) validateMove(move string) (err error) {
 		return MoveError{}
 	}
 	if n != 2 {
-		return MoveError{}
+		return MoveError{Code: ErrBadFormat}
 	}
 
 	if row >= 3 || row <= -1 {
