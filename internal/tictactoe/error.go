@@ -6,6 +6,10 @@ type MoveError struct {
 
 type ErrorCode int
 
+const (
+	ErrSquareOccupied = 401
+)
+
 func (m MoveError) Error() (str string) {
 	return
 }
