@@ -150,7 +150,7 @@ func (g *Game) validateMove(move string) (err error) {
 	}
 
 	if g.squareOwner[row][col] != nobody {
-		return MoveError{}
+		return MoveError{Code: ErrSquareOccupied}
 	}
 
 	return nil

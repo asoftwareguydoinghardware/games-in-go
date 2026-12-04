@@ -13,10 +13,13 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 	g.squareOwner[0][0] = player0
 	err := g.validateMove(move)
 	ok := errors.As(err, &me)
-	_ = me
 
 	if !ok {
-		t.Errorf("After marking 0,0 as occupied, validateMove(%q) did not return a MoveError type value", move)
+		t.Fatalf("After marking 0,0 as occupied, validateMove(%q) did not return a MoveError type value", move)
+	}
+
+	if have, want := me.Code, ErrSquareOccupied; have != want {
+		t.Errorf("After marking 0,0 as occupied, validateMove(%q) returned err.Code = %d, want %d", move, have, want)
 	}
 }
 
