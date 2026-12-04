@@ -24,14 +24,20 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 }
 
 func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
-	badMoves := []string{
-		"",
-		"fred",
-		"5,0",
-		"0,5",
+	type testCase struct {
+		move              string
+		wantErrorCode     ErrorCode
+		wantMsgComponents []string
+	}
+	badMoves := []testCase{
+		{move: ""},
+		{move: "fred"},
+		{move: "5,0"},
+		{move: "0,5"},
 	}
 
-	for _, move := range badMoves {
+	for _, tc := range badMoves {
+		move := tc.move
 		t.Run(move, func(t *testing.T) {
 			var me MoveError
 
