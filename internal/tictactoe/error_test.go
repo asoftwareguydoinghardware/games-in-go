@@ -23,6 +23,7 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	badMoves := []string{
 		"",
+		"fred",
 	}
 
 	for _, move := range badMoves {
