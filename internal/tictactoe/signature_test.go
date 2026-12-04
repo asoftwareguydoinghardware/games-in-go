@@ -90,9 +90,14 @@ func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 func TestHaveKeyConstants(t *testing.T) {
 	const (
 		_ = ttt.ErrSquareOccupied
+		_ = ttt.ErrBadFormat
 	)
 
 	if have, want := ttt.ErrSquareOccupied, 401; have != want {
 		t.Errorf("Constant ErrSquareOccupied = %d, want %d for protocol enforcement", have, want)
+	}
+
+	if have, want := ttt.ErrBadFormat, 400; have != want {
+		t.Errorf("Constant ErrBadFormat = %d, want %d for protocol enforcement", have, want)
 	}
 }

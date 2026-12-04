@@ -7,6 +7,7 @@ type MoveError struct {
 type ErrorCode int
 
 const (
+	ErrBadFormat      = 400
 	ErrSquareOccupied = 401
 )
 
