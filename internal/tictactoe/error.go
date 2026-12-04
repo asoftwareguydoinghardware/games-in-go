@@ -7,8 +7,8 @@ type MoveError struct {
 type ErrorCode int
 
 const (
-	ErrBadFormat      = 400
-	ErrSquareOccupied = 401
+	ErrBadFormat      ErrorCode = 400
+	ErrSquareOccupied ErrorCode = 401
 )
 
 func (m MoveError) Error() (str string) {
