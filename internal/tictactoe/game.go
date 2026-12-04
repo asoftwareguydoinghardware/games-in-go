@@ -3,6 +3,7 @@ package tictactoe
 import "context"
 import "fmt"
 import "io"
+import "errors"
 
 type ownerId int
 
@@ -11,6 +12,8 @@ const (
 	player0
 	player1
 )
+
+var errBadMove = errors.New("bad move")
 
 type Game struct {
 	players       [2]Player
@@ -58,7 +61,10 @@ func (g *Game) Play(ctx context.Context) {
 		} else {
 			owner = player1
 		}
-		for !g.isGoodMove(move) {
+		for {
+			if err := g.validateMove(move); err == nil {
+				break
+			}
 			g.players[playerInd].RejectMove(0, "")
 			move = g.players[playerInd].Move()
 		}
@@ -125,30 +131,30 @@ func (g *Game) markSquareOccupied(move string, owner ownerId) {
 	g.squareOwner[row][col] = owner
 }
 
-func (g *Game) isGoodMove(move string) bool {
+func (g *Game) validateMove(move string) (err error) {
 	var row, col int
 	var junk byte
 	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, &junk)
 	_, _ = n, err
 	if err != nil && err != io.EOF {
-		return false
+		return errBadMove
 	}
 	if n != 2 {
-		return false
+		return errBadMove
 	}
 
 	if row >= 3 || row <= -1 {
-		return false
+		return errBadMove
 	}
 	if col >= 3 || col <= -1 {
-		return false
+		return errBadMove
 	}
 
 	if g.squareOwner[row][col] != nobody {
-		return false
+		return errBadMove
 	}
 
-	return true
+	return nil
 }
 
 func (g *Game) done() bool {
