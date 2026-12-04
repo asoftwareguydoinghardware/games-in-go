@@ -70,3 +70,11 @@ func TestTypeMoveErrorExists(t *testing.T) {
 
 	_ = err
 }
+
+func TestTypeMoveErrorImplementsErrorInteface(t *testing.T) {
+	var err error
+	var moveError ttt.MoveError
+
+	err = moveError
+	_ = err
+}
