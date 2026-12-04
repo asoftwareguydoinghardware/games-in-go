@@ -19,3 +19,21 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 		t.Errorf("After marking 0,0 as occupied, validateMove(%q) did not return a MoveError type value", move)
 	}
 }
+
+func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
+	badMoves := []string{
+		"",
+	}
+
+	for _, move := range badMoves {
+		var me MoveError
+
+		g := new(Game)
+		err := g.validateMove(move)
+
+		ok := errors.As(err, &me)
+		if !ok {
+			t.Errorf("validateMove(%q) did not return type MoveError", move)
+		}
+	}
+}
