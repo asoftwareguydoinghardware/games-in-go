@@ -92,6 +92,7 @@ func TestHaveKeyConstants(t *testing.T) {
 		_ = ttt.ErrSquareOccupied
 		_ = ttt.ErrBadFormat
 		_ = ttt.ErrBadRow
+		_ = ttt.ErrBadCol
 	)
 
 	if have, want := ttt.ErrSquareOccupied, ttt.ErrorCode(401); have != want {
@@ -105,6 +106,10 @@ func TestHaveKeyConstants(t *testing.T) {
 	if have, want := ttt.ErrBadRow, ttt.ErrorCode(402); have != want {
 		t.Errorf("Constant ErrBadFormat = %d, want %d for protocol enforcement", have, want)
 	}
+
+	if have, want := ttt.ErrBadCol, ttt.ErrorCode(403); have != want {
+		t.Errorf("Constant ErrBadCol = %d, want %d for protocol enforcement", have, want)
+	}
 }
 
 func TestKeyConstantsHaveCorrectType(t *testing.T) {
@@ -116,5 +121,8 @@ func TestKeyConstantsHaveCorrectType(t *testing.T) {
 	}
 	if _, ok := any(ttt.ErrBadRow).(ttt.ErrorCode); !ok {
 		t.Errorf("ErrBadRow must be type ErrorCode")
+	}
+	if _, ok := any(ttt.ErrBadCol).(ttt.ErrorCode); !ok {
+		t.Errorf("ErrBadCol must be type ErrorCode")
 	}
 }
