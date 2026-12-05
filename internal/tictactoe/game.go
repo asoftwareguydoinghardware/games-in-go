@@ -136,7 +136,7 @@ func (g *Game) validateMove(move string) (err error) {
 	var junk byte
 	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, &junk)
 	if err != nil && err != io.EOF {
-		return MoveError{}
+		return MoveError{Code: ErrBadFormat}
 	}
 	if n != 2 {
 		return MoveError{Code: ErrBadFormat}
