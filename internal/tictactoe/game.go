@@ -146,7 +146,7 @@ func (g *Game) validateMove(move string) (err error) {
 		return MoveError{Code: ErrBadRow}
 	}
 	if col >= 3 || col <= -1 {
-		return MoveError{}
+		return MoveError{Code: ErrBadCol}
 	}
 
 	if g.squareOwner[row][col] != nobody {
