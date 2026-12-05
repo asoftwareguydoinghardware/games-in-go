@@ -104,7 +104,7 @@ func TestHaveKeyConstants(t *testing.T) {
 	}
 
 	if have, want := ttt.ErrBadRow, ttt.ErrorCode(402); have != want {
-		t.Errorf("Constant ErrBadFormat = %d, want %d for protocol enforcement", have, want)
+		t.Errorf("Constant ErrBadRow = %d, want %d for protocol enforcement", have, want)
 	}
 
 	if have, want := ttt.ErrBadCol, ttt.ErrorCode(403); have != want {
