@@ -81,7 +81,7 @@ func TestTypeMoveErrorImplementsErrorInteface(t *testing.T) {
 
 func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 	var err ttt.MoveError
-	var code ttt.ErrorCode
+	var code ttt.StatusCode
 
 	code = err.Code
 	_ = code
@@ -89,40 +89,40 @@ func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 
 func TestHaveKeyConstants(t *testing.T) {
 	const (
-		_ = ttt.ErrSquareOccupied
-		_ = ttt.ErrBadFormat
-		_ = ttt.ErrBadRow
-		_ = ttt.ErrBadCol
+		_ = ttt.SquareOccupied
+		_ = ttt.BadFormat
+		_ = ttt.BadRow
+		_ = ttt.BadCol
 	)
 
-	if have, want := ttt.ErrSquareOccupied, ttt.ErrorCode(401); have != want {
-		t.Errorf("Constant ErrSquareOccupied = %d, want %d for protocol enforcement", have, want)
+	if have, want := ttt.SquareOccupied, ttt.StatusCode(401); have != want {
+		t.Errorf("Constant SquareOccupied = %d, want %d for protocol enforcement", have, want)
 	}
 
-	if have, want := ttt.ErrBadFormat, ttt.ErrorCode(400); have != want {
-		t.Errorf("Constant ErrBadFormat = %d, want %d for protocol enforcement", have, want)
+	if have, want := ttt.BadFormat, ttt.StatusCode(400); have != want {
+		t.Errorf("Constant BadFormat = %d, want %d for protocol enforcement", have, want)
 	}
 
-	if have, want := ttt.ErrBadRow, ttt.ErrorCode(402); have != want {
-		t.Errorf("Constant ErrBadRow = %d, want %d for protocol enforcement", have, want)
+	if have, want := ttt.BadRow, ttt.StatusCode(402); have != want {
+		t.Errorf("Constant BadRow = %d, want %d for protocol enforcement", have, want)
 	}
 
-	if have, want := ttt.ErrBadCol, ttt.ErrorCode(403); have != want {
-		t.Errorf("Constant ErrBadCol = %d, want %d for protocol enforcement", have, want)
+	if have, want := ttt.BadCol, ttt.StatusCode(403); have != want {
+		t.Errorf("Constant BadCol = %d, want %d for protocol enforcement", have, want)
 	}
 }
 
 func TestKeyConstantsHaveCorrectType(t *testing.T) {
-	if _, ok := any(ttt.ErrBadFormat).(ttt.ErrorCode); !ok {
-		t.Errorf("ErrBadFormat must be type ErrorCode")
+	if _, ok := any(ttt.BadFormat).(ttt.StatusCode); !ok {
+		t.Errorf("BadFormat must be type StatusCode")
 	}
-	if _, ok := any(ttt.ErrSquareOccupied).(ttt.ErrorCode); !ok {
-		t.Errorf("ErrSquareOccupied must be type ErrorCode")
+	if _, ok := any(ttt.SquareOccupied).(ttt.StatusCode); !ok {
+		t.Errorf("SquareOccupied must be type StatusCode")
 	}
-	if _, ok := any(ttt.ErrBadRow).(ttt.ErrorCode); !ok {
-		t.Errorf("ErrBadRow must be type ErrorCode")
+	if _, ok := any(ttt.BadRow).(ttt.StatusCode); !ok {
+		t.Errorf("BadRow must be type StatusCode")
 	}
-	if _, ok := any(ttt.ErrBadCol).(ttt.ErrorCode); !ok {
-		t.Errorf("ErrBadCol must be type ErrorCode")
+	if _, ok := any(ttt.BadCol).(ttt.StatusCode); !ok {
+		t.Errorf("BadCol must be type StatusCode")
 	}
 }

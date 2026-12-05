@@ -18,7 +18,7 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 		t.Fatalf("After marking 0,0 as occupied, validateMove(%q) did not return a MoveError type value", move)
 	}
 
-	if have, want := me.Code, ErrSquareOccupied; have != want {
+	if have, want := me.Code, SquareOccupied; have != want {
 		t.Errorf("After marking 0,0 as occupied, validateMove(%q) returned err.Code = %d, want %d", move, have, want)
 	}
 }
@@ -26,14 +26,14 @@ func TestValidateMoveReturnsSquareOccupied(t *testing.T) {
 func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	type testCase struct {
 		move              string
-		wantErrorCode     ErrorCode
+		wantErrorCode     StatusCode
 		wantMsgComponents []string
 	}
 	badMoves := []testCase{
-		{move: "", wantErrorCode: ErrBadFormat},
-		{move: "fred", wantErrorCode: ErrBadFormat},
-		{move: "5,0", wantErrorCode: ErrBadRow},
-		{move: "0,5", wantErrorCode: ErrBadCol},
+		{move: "", wantErrorCode: BadFormat},
+		{move: "fred", wantErrorCode: BadFormat},
+		{move: "5,0", wantErrorCode: BadRow},
+		{move: "0,5", wantErrorCode: BadCol},
 	}
 
 	for _, tc := range badMoves {

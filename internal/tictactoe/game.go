@@ -136,21 +136,21 @@ func (g *Game) validateMove(move string) (err error) {
 	var junk byte
 	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, &junk)
 	if err != nil && err != io.EOF {
-		return MoveError{Code: ErrBadFormat}
+		return MoveError{Code: BadFormat}
 	}
 	if n != 2 {
-		return MoveError{Code: ErrBadFormat}
+		return MoveError{Code: BadFormat}
 	}
 
 	if row >= 3 || row <= -1 {
-		return MoveError{Code: ErrBadRow}
+		return MoveError{Code: BadRow}
 	}
 	if col >= 3 || col <= -1 {
-		return MoveError{Code: ErrBadCol}
+		return MoveError{Code: BadCol}
 	}
 
 	if g.squareOwner[row][col] != nobody {
-		return MoveError{Code: ErrSquareOccupied}
+		return MoveError{Code: SquareOccupied}
 	}
 
 	return nil

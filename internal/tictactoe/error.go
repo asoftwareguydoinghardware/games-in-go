@@ -1,16 +1,16 @@
 package tictactoe
 
 type MoveError struct {
-	Code ErrorCode
+	Code StatusCode
 }
 
-type ErrorCode int
+type StatusCode int
 
 const (
-	ErrBadFormat      ErrorCode = 400
-	ErrSquareOccupied ErrorCode = 401
-	ErrBadRow         ErrorCode = 402
-	ErrBadCol         ErrorCode = 403
+	BadFormat      StatusCode = 400
+	SquareOccupied StatusCode = 401
+	BadRow         StatusCode = 402
+	BadCol         StatusCode = 403
 )
 
 func (m MoveError) Error() (str string) {
