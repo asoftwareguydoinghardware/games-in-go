@@ -43,3 +43,5 @@ My choices:
 
 	400 Invalid format for move: XXXX
 	401 Invalid move, square already occupied
+	402 Row X out of range [0..2]
+	403 Column Y out of range [0..2]
