@@ -143,7 +143,7 @@ func (g *Game) validateMove(move string) (err error) {
 	}
 
 	if row >= 3 || row <= -1 {
-		return MoveError{}
+		return MoveError{Code: ErrBadRow}
 	}
 	if col >= 3 || col <= -1 {
 		return MoveError{}

@@ -32,7 +32,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	badMoves := []testCase{
 		{move: "", wantErrorCode: ErrBadFormat},
 		{move: "fred", wantErrorCode: ErrBadFormat},
-		{move: "5,0"},
+		{move: "5,0", wantErrorCode: ErrBadRow},
 		{move: "0,5"},
 	}
 
