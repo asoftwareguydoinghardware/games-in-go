@@ -768,49 +768,7 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 	})
 }
 
-type mockListen struct {
-	acceptCalled        bool
-	numAcceptsRemaining int
-	acceptCallCount     int
-
-	connections []net.Conn
-	nextConn    int
-}
-
 var mockFunctionErr = fmt.Errorf("mock function")
-
-func (m *mockListen) Accept() (c net.Conn, err error) {
-	m.acceptCalled = true
-
-	m.numAcceptsRemaining--
-	m.acceptCallCount++
-
-	var null nullNetConn
-
-	if len(m.connections) > 0 {
-		if m.nextConn < len(m.connections) {
-			m.nextConn++
-			return m.connections[m.nextConn-1], nil
-		} else {
-			return null, mockFunctionErr
-		}
-	} else if m.numAcceptsRemaining <= 0 {
-		if m.numAcceptsRemaining < -10 {
-			panic("excessive calls to mock Accept() after returning error condition")
-		}
-		return nil, mockFunctionErr
-	} else {
-		return null, nil
-	}
-}
-
-func (m *mockListen) Addr() (n net.Addr) {
-	return n
-}
-
-func (m *mockListen) Close() (err error) {
-	return err
-}
 
 type mockListen2 struct {
 	callsUntilShutdown int
