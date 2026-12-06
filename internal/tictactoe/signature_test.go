@@ -7,10 +7,7 @@ import (
 )
 
 func TestNewExists(t *testing.T) {
-	var game *ttt.Game
-
-	game = ttt.New()
-	_ = game
+	var _ = struct{g *ttt.Game}{ttt.New()}
 }
 
 func TestAssignPlayerContextExists(t *testing.T) {
