@@ -894,7 +894,8 @@ func checkAllMovesAccepted(t *testing.T, m *mockPlayer, allowRejects bool) {
 		if lastWasMove {
 			lastWasMove = false
 			if allowRejects {
-				if !(call == acceptMove || call == rejectMove) {
+				isAcceptOrReject := call == acceptMove || call == rejectMove
+				if !isAcceptOrReject {
 					allGood = false
 				}
 			} else {
