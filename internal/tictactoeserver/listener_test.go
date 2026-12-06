@@ -136,7 +136,7 @@ func TestSecondConnectionGets111Response(t *testing.T) {
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
-			connections: []net.Conn{null, ss},
+			connections: []net.Conn{&null, ss},
 		}
 		conf := newConfig(&listen)
 
@@ -167,7 +167,7 @@ func TestFirstConnectionGets111ResponseAfterSecondConnectionEstablished(t *testi
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
-			connections: []net.Conn{ss, null},
+			connections: []net.Conn{ss, &null},
 		}
 		conf := newConfig(&listen)
 
@@ -233,7 +233,7 @@ func TestFirstConnectionClosed(t *testing.T) {
 		var null nullNetConn
 
 		listen := mockListen2{
-			connections: []net.Conn{checkClosed, null},
+			connections: []net.Conn{checkClosed, &null},
 		}
 		conf := newConfig(&listen)
 
@@ -256,7 +256,7 @@ func TestSecondConnectionClosed(t *testing.T) {
 		var null nullNetConn
 
 		listen := mockListen2{
-			connections: []net.Conn{null, checkClosed},
+			connections: []net.Conn{&null, checkClosed},
 		}
 		conf := newConfig(&listen)
 
@@ -303,7 +303,7 @@ func TestSecondConnectionGetsNewGame(t *testing.T) {
 		var gameWasCalled bool
 
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 
 		ng := func() game {
@@ -345,7 +345,7 @@ func TestNewGameHappensAfterInitialResponse(t *testing.T) {
 		}
 
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		conf.game = func() game {
@@ -373,7 +373,7 @@ func TestFistPlayerAssigned(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -403,7 +403,7 @@ func TestSecondPlayerAssigned(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -433,7 +433,7 @@ func TestAssignedPlayersAreUniqueAndNonNil(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -473,7 +473,7 @@ func TestInitialPlayerIs0ForFirstGame(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -506,7 +506,7 @@ func TestFirstConnectionGets190Response(t *testing.T) {
 		c1, s1 := net.Pipe()
 
 		listen := mockListen3{
-			connections:       []net.Conn{s1, ns},
+			connections:       []net.Conn{s1, &ns},
 			sleepBeforeAccept: true,
 		}
 		conf := newConfig(&listen)
@@ -547,7 +547,7 @@ func TestSecondConnectionGets191Response(t *testing.T) {
 		c2, s2 := net.Pipe()
 
 		listen := mockListen3{
-			connections:       []net.Conn{ns, s2},
+			connections:       []net.Conn{&ns, s2},
 			sleepBeforeAccept: true,
 		}
 		conf := newConfig(&listen)
@@ -585,7 +585,7 @@ func TestPlayIsCalled(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -611,7 +611,7 @@ func TestPlayIsCalledAfterInitialPlayerIsCalled(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -637,7 +637,7 @@ func TestPlayIsCalledAfterAllPlayersAssigned(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections: []net.Conn{n1, n2},
+			connections: []net.Conn{&n1, &n2},
 		}
 		conf := newConfig(&listen)
 		var g gameObserver
@@ -667,7 +667,7 @@ func TestFirstPlayerGets120Response(t *testing.T) {
 		c1, s1 := net.Pipe()
 
 		listen := mockListen3{
-			connections:       []net.Conn{s1, ns},
+			connections:       []net.Conn{s1, &ns},
 			sleepBeforeAccept: true,
 		}
 		conf := newConfig(&listen)
@@ -704,7 +704,7 @@ func TestSecondPlayerGets121Response(t *testing.T) {
 		c2, s2 := net.Pipe()
 
 		listen := mockListen3{
-			connections:       []net.Conn{ns, s2},
+			connections:       []net.Conn{&ns, s2},
 			sleepBeforeAccept: true,
 		}
 		conf := newConfig(&listen)
@@ -738,7 +738,7 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var n1, n2 nullNetConn
 		listen := mockListen3{
-			connections:       []net.Conn{n1, n2},
+			connections:       []net.Conn{&n1, &n2},
 			sleepBeforeAccept: true,
 		}
 
@@ -783,7 +783,7 @@ type mockListen2 struct {
 func (m *mockListen2) Accept() (c net.Conn, err error) {
 	var n nullNetConn
 
-	c = n
+	c = &n
 	err = mockFunctionErr
 
 	m.acceptCount++

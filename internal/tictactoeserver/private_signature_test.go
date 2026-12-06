@@ -47,7 +47,7 @@ func TestAcceptMoveMethodExists(t *testing.T) {
 	var c net.Conn
 	var n nullNetConn
 
-	c = n
+	c = &n
 
 	p := newPlayer(c)
 	p.AcceptMove()
@@ -59,7 +59,7 @@ func TestRejectMoveMethodExists(t *testing.T) {
 	var code int
 	var message string
 
-	c = n
+	c = &n
 
 	p := newPlayer(c)
 	p.RejectMove(code, message)

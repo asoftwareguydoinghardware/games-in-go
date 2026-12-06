@@ -27,7 +27,7 @@ func TestAssignPlayerSetsPlayerNumber(t *testing.T) {
 	playerNumbers := []int{42, 23}
 
 	for _, pn := range playerNumbers {
-		p := newPlayer(n)
+		p := newPlayer(&n)
 		p.AssignPlayerNumber(context.TODO(), pn)
 
 		if have, want := p.playerNumber, pn; have != want {
