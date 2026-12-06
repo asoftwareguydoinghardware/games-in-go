@@ -127,7 +127,7 @@ func (g *Game) Ranking() (ranks [][]int) {
 func (g *Game) markSquareOccupied(move string, owner ownerId) {
 	var row, col int
 
-	fmt.Sscanf(move, "%d,%d", &row, &col)
+	_, _ = fmt.Sscanf(move, "%d,%d", &row, &col) // move is expected to be validated earlier in the code flow
 	g.squareOwner[row][col] = owner
 }
 
