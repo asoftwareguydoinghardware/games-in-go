@@ -7,9 +7,7 @@ import (
 )
 
 func TestNewReturnsNonNilValue(t *testing.T) {
-	var game *ttt.Game
-
-	game = ttt.New()
+	game := ttt.New()
 	if nil == game {
 		t.Errorf("New() returns nil")
 	}
