@@ -3,7 +3,6 @@ package tictactoeserver
 import "context"
 
 type nullPlayer struct {
-	playerNumber int
 }
 
 func (n nullPlayer) AcceptMove() {

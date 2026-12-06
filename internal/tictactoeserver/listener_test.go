@@ -903,9 +903,6 @@ func (m *mockListen3) Addr() (n net.Addr) {
 	return n
 }
 
-func nullFatal(v ...any) {
-}
-
 func drainConn(c net.Conn) {
 	readCount := 0
 
