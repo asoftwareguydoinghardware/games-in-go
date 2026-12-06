@@ -101,8 +101,8 @@ func TestRunGamesHandlesWrappedNetErrClosed(t *testing.T) {
 func TestFirstConnectionGets110Response(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		cs, ss := net.Pipe()
-		defer cs.Close()
-		defer ss.Close()
+		defer func() { _ = cs.Close() }()
+		defer func() { _ = ss.Close() }()
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
@@ -131,8 +131,8 @@ func TestSecondConnectionGets111Response(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var null nullNetConn
 		cs, ss := net.Pipe()
-		defer cs.Close()
-		defer ss.Close()
+		defer func() { _ = cs.Close() }()
+		defer func() { _ = ss.Close() }()
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
@@ -162,8 +162,8 @@ func TestFirstConnectionGets111ResponseAfterSecondConnectionEstablished(t *testi
 		var null nullNetConn
 
 		cs, ss := net.Pipe()
-		defer cs.Close()
-		defer ss.Close()
+		defer func() { _ = cs.Close() }()
+		defer func() { _ = ss.Close() }()
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
@@ -199,8 +199,8 @@ func TestFirstConnectionGets111ResponseAfterSecondConnectionEstablished(t *testi
 func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		cs, ss := net.Pipe()
-		defer cs.Close()
-		defer ss.Close()
+		defer func() { _ = cs.Close() }()
+		defer func() { _ = ss.Close() }()
 
 		set2SecondTimeout(cs)
 		listen := mockListen2{
