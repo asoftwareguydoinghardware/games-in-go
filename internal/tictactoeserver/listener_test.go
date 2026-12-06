@@ -227,24 +227,34 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 
 func TestFirstConnectionClosed(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		checkClosed := new(checkClosedNetConn)
-		checkClosed.sender, checkClosed.receiver = net.Pipe()
-
+		var first nullNetConn
 		var null nullNetConn
 
-		listen := mockListen2{
-			connections: []net.Conn{checkClosed, &null},
+		listen := mockListen4{
+			connections: []net.Conn{&first, &null},
 		}
 		conf := newConfig(&listen)
 
 		ctx, cancel := context.WithCancel(context.Background())
 		defer cancel()
 
-		runGames(ctx, conf)
+		go runGames(ctx, conf)
 
-		// Would deadlock before change associated with this test
-		// was added.
-		checkClosed.receiver.Read(nil)
+		// Allow goroutines to either finish or dubably block.
+		// Note that Accept() will call synctest.Sleep() before
+		// sending the indiction there are no more connections
+		// to be had.  The expectation is that the goroutines
+		// for each thread will terminate (and call the Close()
+		// method) and that Accept() will be sleeping.  Thus,
+		// it will be safe to inspect the nullNetConn variables.
+		synctest.Wait()
+		if !first.didClose {
+			t.Errorf("First net connection was not closed")
+		}
+
+		// Advance time so that the synctest.Sleep() in
+		// mockListen4.Sleep() completes
+		synctest.Sleep(time.Hour)
 	})
 }
 
@@ -875,4 +885,44 @@ func drainConn(c net.Conn) {
 			panic("drainConn called read more than 100 times")
 		}
 	}
+}
+
+// Not safe to be used by multiple goroutines
+type mockListen4 struct {
+	connections    []net.Conn
+	nextConnection int
+
+	callsAfterShutdown int
+}
+
+func (m *mockListen4) Accept() (c net.Conn, err error) {
+	if m.nextConnection < len(m.connections) {
+		c = m.connections[m.nextConnection]
+		m.nextConnection++
+		err = nil
+
+		return c, err
+	}
+
+	if m.callsAfterShutdown > 10 {
+		panic("excessive calls to Accept() after returning net.ErrClosed")
+	}
+
+	m.callsAfterShutdown++
+	// Durably block.  This will allow other routines to either complete
+	// or durably block.  This is important because when Accept() returns
+	// net.ErrClosed the listener loop will finish and call cancel() for
+	// the associated context.  The call to cancel() could cause some
+	// goroutines to terminate rather than running to a point where they
+	// were durably blocked or finished.
+	synctest.Sleep(1 * time.Second)
+	return nil, net.ErrClosed
+}
+
+func (m *mockListen4) Close() (err error) {
+	return err
+}
+
+func (m *mockListen4) Addr() (n net.Addr) {
+	return n
 }
