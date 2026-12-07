@@ -104,7 +104,9 @@ func TestFirstConnectionGets110Response(t *testing.T) {
 		defer func() { _ = cs.Close() }()
 		defer func() { _ = ss.Close() }()
 
-		set2SecondTimeout(cs)
+		if err := set2SecondTimeout(cs); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		listen := mockListen2{
 			connections: []net.Conn{ss},
 		}
@@ -134,7 +136,9 @@ func TestSecondConnectionGets111Response(t *testing.T) {
 		defer func() { _ = cs.Close() }()
 		defer func() { _ = ss.Close() }()
 
-		set2SecondTimeout(cs)
+		if err := set2SecondTimeout(cs); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		listen := mockListen2{
 			connections: []net.Conn{&null, ss},
 		}
@@ -165,7 +169,9 @@ func TestFirstConnectionGets111ResponseAfterSecondConnectionEstablished(t *testi
 		defer func() { _ = cs.Close() }()
 		defer func() { _ = ss.Close() }()
 
-		set2SecondTimeout(cs)
+		if err := set2SecondTimeout(cs); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		listen := mockListen2{
 			connections: []net.Conn{ss, &null},
 		}
@@ -202,7 +208,9 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 		defer func() { _ = cs.Close() }()
 		defer func() { _ = ss.Close() }()
 
-		set2SecondTimeout(cs)
+		if err := set2SecondTimeout(cs); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		listen := mockListen2{
 			connections: []net.Conn{ss},
 		}
