@@ -12,7 +12,7 @@ import (
 func TestRunGamesExists(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var mock mockListen2
-		var ctx context.Context = context.Background()
+		var ctx = context.Background()
 		conf := newConfig(&mock)
 
 		runGames(ctx, conf)
