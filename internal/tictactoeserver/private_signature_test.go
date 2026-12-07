@@ -27,8 +27,7 @@ func TestMembersOfConfigType(t *testing.T) {
 		conf.listener = l
 		conf.printf = log.Printf
 
-		var g game
-		g = ttt.New()
+		var g game = ttt.New()
 		conf.game = func() game { return g }
 
 		_ = conf
