@@ -139,7 +139,7 @@ func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
 			set2SecondTimeout(c)
 
 			buf := make([]byte, 100)
-			c.Read(buf) // ignore response 190/191
+			_, _ = c.Read(buf) // ignore response 190/191
 			n, err := c.Read(buf)
 
 			if err != nil {
@@ -185,7 +185,7 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 			set2SecondTimeout(c)
 
 			buf := make([]byte, 100)
-			c.Read(buf) // ignore response 190/191
+			_, _ = c.Read(buf) // ignore response 190/191
 			n, err := c.Read(buf)
 
 			if err != nil {

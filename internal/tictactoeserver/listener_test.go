@@ -189,7 +189,7 @@ func TestFirstConnectionGets111ResponseAfterSecondConnectionEstablished(t *testi
 		go runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		cs.Read(buf) // discard 110 response
+		_, _ = cs.Read(buf) // discard 110 response
 		n, err := cs.Read(buf)
 
 		if err != nil {
@@ -222,7 +222,7 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 		runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		cs.Read(buf) // discard 110 response
+		_, _ = cs.Read(buf) // discard 110 response
 		n, err := cs.Read(buf)
 		if have, want := n, 0; have != want {
 			t.Errorf("With a single connection, second read returns n = %d, want %d", have, want)
@@ -519,8 +519,8 @@ func TestFirstConnectionGets190Response(t *testing.T) {
 		go runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		c1.Read(buf) // ignored 110 response
-		c1.Read(buf) // ignored 111 response
+		_, _ = c1.Read(buf) // ignored 110 response
+		_, _ = c1.Read(buf) // ignored 111 response
 		n, err := c1.Read(buf)
 		defer drainConn(c1)
 
@@ -560,7 +560,7 @@ func TestSecondConnectionGets191Response(t *testing.T) {
 		go runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		c2.Read(buf) // ignored 111 response
+		_, _ = c2.Read(buf) // ignored 111 response
 		n, err := c2.Read(buf)
 		drainConn(c2)
 
@@ -680,9 +680,9 @@ func TestFirstPlayerGets120Response(t *testing.T) {
 		go runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		c1.Read(buf) // ignored 110 response
-		c1.Read(buf) // ignored 111 response
-		c1.Read(buf) // ignored 190 response
+		_, _ = c1.Read(buf) // ignored 110 response
+		_, _ = c1.Read(buf) // ignored 111 response
+		_, _ = c1.Read(buf) // ignored 190 response
 		n, err := c1.Read(buf)
 
 		if have := err; have != nil {
@@ -717,8 +717,8 @@ func TestSecondPlayerGets121Response(t *testing.T) {
 		go runGames(ctx, conf)
 
 		buf := make([]byte, 100)
-		c2.Read(buf) // ignored 111 response
-		c2.Read(buf) // ignored 191 response
+		_, _ = c2.Read(buf) // ignored 111 response
+		_, _ = c2.Read(buf) // ignored 191 response
 		n, err := c2.Read(buf)
 
 		if have := err; have != nil {
