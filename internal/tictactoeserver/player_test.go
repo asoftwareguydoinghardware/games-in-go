@@ -136,7 +136,9 @@ func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
 				p.AssignPlayerNumber(context.TODO(), pn)
 				p.AnnounceInitialPlayer(pn)
 			}()
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 
 			buf := make([]byte, 100)
 			_, _ = c.Read(buf) // ignore response 190/191
@@ -182,7 +184,9 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 				p.AssignPlayerNumber(context.TODO(), player)
 				p.AnnounceInitialPlayer(initialPlayer)
 			}()
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 
 			buf := make([]byte, 100)
 			_, _ = c.Read(buf) // ignore response 190/191
@@ -215,7 +219,9 @@ func TestMoveGeneratesResponse130(t *testing.T) {
 
 		go p.Move()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner.Scan()
 		response := scanner.Text()
 
@@ -257,7 +263,9 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 				c.Close()
 			}()
 
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 			m := p.Move()
 			checkMove(t, m)
 
@@ -292,7 +300,9 @@ func TestAnnounceMoveSendsMoveToOpponent(t *testing.T) {
 				s.Close()
 			}()
 
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 			scanner := bufio.NewScanner(c)
 			scanner.Split(linesWithEndings)
 			scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -327,7 +337,9 @@ func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
 				s.Close()
 			}()
 
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 			scanner := bufio.NewScanner(c)
 			scanner.Split(linesWithEndings)
 			scanner.Scan() // ignore 190/191 response
@@ -374,7 +386,9 @@ func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
 				s.Close()
 			}()
 
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 			scanner := bufio.NewScanner(c)
 			scanner.Split(linesWithEndings)
 			scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -412,7 +426,9 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Won(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -445,7 +461,9 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Lost(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -478,7 +496,9 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Lost(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -511,7 +531,9 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Won(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -543,7 +565,9 @@ func TestAnnounceRankingProperlyAnnouncesTie(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -580,7 +604,9 @@ func TestAnnounceRankingProperlyAnnouncesTieOrderDoesNotMatter(t *testing.T) {
 			s.Close()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() ffailed: %v", err)
+		}
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
 		scanner.Scan() // 190/191 response from AssignPlayerNumber
@@ -607,7 +633,9 @@ func TestAcceptMoveSendsResponse200(t *testing.T) {
 			p.AcceptMove()
 		}()
 
-		set2SecondTimeout(c)
+		if err := set2SecondTimeout(c); err != nil {
+			t.Fatalf("set2SecondTimeout() failed: %v", err)
+		}
 		buf := make([]byte, 100)
 		n, err := c.Read(buf)
 
@@ -649,7 +677,9 @@ func TestRejectMovePassesCodeAndMessageThrough(t *testing.T) {
 			}()
 
 			buf := make([]byte, 100)
-			set2SecondTimeout(c)
+			if err := set2SecondTimeout(c); err != nil {
+				t.Fatalf("set2SecondTimeout() failed: %v", err)
+			}
 			n, err := c.Read(buf)
 
 			if err != nil {
