@@ -225,15 +225,20 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 	})
 }
 
-func TestFirstConnectionClosed(t *testing.T) {
+func TestConnectionsClosed(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		for swap := range []bool{false} {
+		for _, swap := range []bool{false} {
 			var first nullNetConn
-			var null nullNetConn
+			var second nullNetConn
+			var name string
+			var connToCheck *nullNetConn
 
-			_ = swap
+			if !swap {
+				name = "First"
+				connToCheck = &first
+			}
 			listen := mockListen4{
-				connections: []net.Conn{&first, &null},
+				connections: []net.Conn{&first, &second},
 			}
 			conf := newConfig(&listen)
 
@@ -250,8 +255,8 @@ func TestFirstConnectionClosed(t *testing.T) {
 			// method) and that Accept() will be sleeping.  Thus,
 			// it will be safe to inspect the nullNetConn variables.
 			synctest.Wait()
-			if !first.didClose {
-				t.Errorf("First net connection was not closed")
+			if !connToCheck.didClose {
+				t.Errorf("%s net connection was not closed", name)
 			}
 
 			// Advance time so that the synctest.Sleep() in
