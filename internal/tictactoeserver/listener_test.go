@@ -227,34 +227,37 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 
 func TestFirstConnectionClosed(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		var first nullNetConn
-		var null nullNetConn
+		for swap := range []bool{false} {
+			var first nullNetConn
+			var null nullNetConn
 
-		listen := mockListen4{
-			connections: []net.Conn{&first, &null},
+			_ = swap
+			listen := mockListen4{
+				connections: []net.Conn{&first, &null},
+			}
+			conf := newConfig(&listen)
+
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+
+			go runGames(ctx, conf)
+
+			// Allow goroutines to either finish or dubably block.
+			// Note that Accept() will call synctest.Sleep() before
+			// sending the indiction there are no more connections
+			// to be had.  The expectation is that the goroutines
+			// for each thread will terminate (and call the Close()
+			// method) and that Accept() will be sleeping.  Thus,
+			// it will be safe to inspect the nullNetConn variables.
+			synctest.Wait()
+			if !first.didClose {
+				t.Errorf("First net connection was not closed")
+			}
+
+			// Advance time so that the synctest.Sleep() in
+			// mockListen4.Sleep() completes
+			synctest.Sleep(time.Hour)
 		}
-		conf := newConfig(&listen)
-
-		ctx, cancel := context.WithCancel(context.Background())
-		defer cancel()
-
-		go runGames(ctx, conf)
-
-		// Allow goroutines to either finish or dubably block.
-		// Note that Accept() will call synctest.Sleep() before
-		// sending the indiction there are no more connections
-		// to be had.  The expectation is that the goroutines
-		// for each thread will terminate (and call the Close()
-		// method) and that Accept() will be sleeping.  Thus,
-		// it will be safe to inspect the nullNetConn variables.
-		synctest.Wait()
-		if !first.didClose {
-			t.Errorf("First net connection was not closed")
-		}
-
-		// Advance time so that the synctest.Sleep() in
-		// mockListen4.Sleep() completes
-		synctest.Sleep(time.Hour)
 	})
 }
 
