@@ -227,7 +227,7 @@ func TestFirstConnectionDoesNotGet111ResponseWhenThereIsNoSecondConnection(t *te
 
 func TestConnectionsClosed(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		for _, swap := range []bool{false} {
+		for _, swap := range []bool{false, true} {
 			var first nullNetConn
 			var second nullNetConn
 			var name string
@@ -236,7 +236,11 @@ func TestConnectionsClosed(t *testing.T) {
 			if !swap {
 				name = "First"
 				connToCheck = &first
+			} else {
+				name = "Second"
+				connToCheck = &second
 			}
+
 			listen := mockListen4{
 				connections: []net.Conn{&first, &second},
 			}
@@ -263,33 +267,6 @@ func TestConnectionsClosed(t *testing.T) {
 			// mockListen4.Sleep() completes
 			synctest.Sleep(time.Hour)
 		}
-	})
-}
-
-func TestSecondConnectionClosed(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		checkClosed := new(checkClosedNetConn)
-		checkClosed.sender, checkClosed.receiver = net.Pipe()
-
-		var null nullNetConn
-
-		listen := mockListen2{
-			connections: []net.Conn{&null, checkClosed},
-		}
-		conf := newConfig(&listen)
-
-		// needs to run in a seperate goroutine so that the
-		// Write() in checkClosedNetConn.Close() will not be
-		// blocked; the corresponding Read() occurs after
-		// the goroutine is started.
-		ctx, cancel := context.WithCancel(context.Background())
-		defer cancel()
-
-		go runGames(ctx, conf)
-
-		// Would deadlock before change associated with this test
-		// was added.
-		checkClosed.receiver.Read(nil)
 	})
 }
 

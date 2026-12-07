@@ -1,0 +1,9 @@
+o	Use profile data to determine if there is sufficient testing for changes
+	that originally went in with commit 66e9a718:
+		TDD: ensure second connection is closed.
+	I went back and redid the work on another branch, and the fix needed was
+	much simpler than what is in that commit.  I cannot justify those changes,
+	especially from a TDD perspective.
+	I am defering that work until after I complete work on some
+	simplification to tests that use synctest and the related work of
+	addressing issues identified by golangci-lint.
