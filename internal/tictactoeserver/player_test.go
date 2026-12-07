@@ -40,8 +40,8 @@ func TestAssignPlayerNumber0SendsResponse190(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		const playerNumber = 0
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		p := newPlayer(s)
 
@@ -70,8 +70,8 @@ func TestAssignPlayerNumberWithBadPlayerNumberSendsNothing(t *testing.T) {
 
 		for _, bad := range badPlayerNumbers {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			p := newPlayer(s)
 
@@ -99,8 +99,8 @@ func TestAssignPlayerNumber1SendsResponse191(t *testing.T) {
 		const playerNumber = 1
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		p := newPlayer(s)
 
@@ -128,8 +128,8 @@ func TestAnnouceInitialPlayerSendsResponse120ToInitialPlayer(t *testing.T) {
 
 		for _, pn := range playerNumbers {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			p := newPlayer(s)
 			go func() {
@@ -174,8 +174,8 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 			}
 
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			p := newPlayer(s)
 			player := pair.player
@@ -209,8 +209,8 @@ func TestAnnouceInitialPlayerSendsResponse121ToInitialPlayer(t *testing.T) {
 func TestMoveGeneratesResponse130(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		scanner := bufio.NewScanner(c)
 		scanner.Split(linesWithEndings)
@@ -251,8 +251,8 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 
 		for _, testcase := range moves {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			p := newPlayer(s)
 
@@ -260,7 +260,7 @@ func TestMoveReturnsCorrectValues(t *testing.T) {
 				scanner := bufio.NewScanner(c)
 				scanner.Scan()
 				c.Write([]byte(testcase.move))
-				c.Close()
+				_ = c.Close()
 			}()
 
 			if err := set2SecondTimeout(c); err != nil {
@@ -290,14 +290,14 @@ func TestAnnounceMoveSendsMoveToOpponent(t *testing.T) {
 
 		for _, pair := range pairs {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			go func() {
 				p := newPlayer(s)
 				p.AssignPlayerNumber(context.TODO(), pair.self)
 				p.AnnounceMove(pair.opponent, "0,0")
-				s.Close()
+				_ = s.Close()
 			}()
 
 			if err := set2SecondTimeout(c); err != nil {
@@ -327,14 +327,14 @@ func TestAnnounceMoveSendsNoResponseForPlayersOwnMove(t *testing.T) {
 
 		for _, pn := range testcases {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			go func() {
 				p := newPlayer(s)
 				p.AssignPlayerNumber(context.TODO(), pn)
 				p.AnnounceMove(pn, "0,0")
-				s.Close()
+				_ = s.Close()
 			}()
 
 			if err := set2SecondTimeout(c); err != nil {
@@ -376,14 +376,14 @@ func TestAnnounceMoveSendsCorrectMoveToOpponent(t *testing.T) {
 		for _, tc := range testCases {
 			t.Logf("Using move %q\n", tc.moveToSend)
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			go func() {
 				p := newPlayer(s)
 				p.AssignPlayerNumber(context.TODO(), self)
 				p.AnnounceMove(opponent, tc.moveToSend)
-				s.Close()
+				_ = s.Close()
 			}()
 
 			if err := set2SecondTimeout(c); err != nil {
@@ -412,8 +412,8 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Won(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -423,7 +423,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Won(t *testing.T) {
 				{opponent},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -447,8 +447,8 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Lost(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -458,7 +458,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Lost(t *testing.T) {
 				{player},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -482,8 +482,8 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Lost(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -493,7 +493,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer0Lost(t *testing.T) {
 				{player},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -517,8 +517,8 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Won(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -528,7 +528,7 @@ func TestAnnounceRankingProperlyAnnouncesPlayer1Won(t *testing.T) {
 				{opponent},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -552,8 +552,8 @@ func TestAnnounceRankingProperlyAnnouncesTie(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -562,7 +562,7 @@ func TestAnnounceRankingProperlyAnnouncesTie(t *testing.T) {
 				{player, opponent},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -591,8 +591,8 @@ func TestAnnounceRankingProperlyAnnouncesTieOrderDoesNotMatter(t *testing.T) {
 		)
 
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -601,7 +601,7 @@ func TestAnnounceRankingProperlyAnnouncesTieOrderDoesNotMatter(t *testing.T) {
 				{opponent, player},
 			}
 			p.AnnounceRanking(ranking)
-			s.Close()
+			_ = s.Close()
 		}()
 
 		if err := set2SecondTimeout(c); err != nil {
@@ -625,8 +625,8 @@ func TestAnnounceRankingProperlyAnnouncesTieOrderDoesNotMatter(t *testing.T) {
 func TestAcceptMoveSendsResponse200(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		c, s := net.Pipe()
-		defer c.Close()
-		defer s.Close()
+		defer func() { _ = c.Close() }()
+		defer func() { _ = s.Close() }()
 
 		go func() {
 			p := newPlayer(s)
@@ -668,8 +668,8 @@ func TestRejectMovePassesCodeAndMessageThrough(t *testing.T) {
 	for _, tc := range testCases {
 		synctest.Test(t, func(t *testing.T) {
 			c, s := net.Pipe()
-			defer c.Close()
-			defer s.Close()
+			defer func() { _ = c.Close() }()
+			defer func() { _ = s.Close() }()
 
 			go func() {
 				p := newPlayer(s)
