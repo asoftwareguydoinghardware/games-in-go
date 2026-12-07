@@ -47,7 +47,9 @@ func TestAssignPlayerNumber0SendsResponse190(t *testing.T) {
 
 		go p.AssignPlayerNumber(context.TODO(), playerNumber)
 
-		c.SetDeadline(time.Now().Add(time.Second))
+		if err := c.SetDeadline(time.Now().Add(time.Second)); err != nil {
+			t.Fatalf("SetDeadline() failed for one second delay: %v", err)
+		}
 		buf := make([]byte, 100)
 		n, err := c.Read(buf)
 
@@ -75,7 +77,9 @@ func TestAssignPlayerNumberWithBadPlayerNumberSendsNothing(t *testing.T) {
 
 			go p.AssignPlayerNumber(context.TODO(), bad)
 
-			c.SetDeadline(time.Now().Add(time.Second))
+			if err := c.SetDeadline(time.Now().Add(time.Second)); err != nil {
+				t.Fatalf("SetDeadline() for one second from now failed: %v", err)
+			}
 			buf := make([]byte, 100)
 			n, err := c.Read(buf)
 
@@ -102,7 +106,9 @@ func TestAssignPlayerNumber1SendsResponse191(t *testing.T) {
 
 		go p.AssignPlayerNumber(context.TODO(), playerNumber)
 
-		c.SetDeadline(time.Now().Add(time.Second))
+		if err := c.SetDeadline(time.Now().Add(time.Second)); err != nil {
+			t.Fatalf("SetDeadline() for one second from now failed: %v", err)
+		}
 		buf := make([]byte, 100)
 		n, err := c.Read(buf)
 
