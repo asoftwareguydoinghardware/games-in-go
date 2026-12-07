@@ -78,9 +78,10 @@ func (p *player) AssignPlayerNumber(ctx context.Context, pn int) {
 
 	p.playerNumber = pn
 
-	if pn == 0 {
+	switch pn {
+	case 0:
 		msg = "190 You are player 0.\r\n"
-	} else if pn == 1 {
+	case 1:
 		msg = "191 You are player 1.\r\n"
 	}
 	p.c.Write([]byte(msg))
