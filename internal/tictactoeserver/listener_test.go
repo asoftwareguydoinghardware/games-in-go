@@ -771,7 +771,7 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 	})
 }
 
-var mockFunctionErr = fmt.Errorf("mock function")
+var ErrMockFunction = fmt.Errorf("mock function")
 
 type mockListen2 struct {
 	callsUntilShutdown int
@@ -787,7 +787,7 @@ func (m *mockListen2) Accept() (c net.Conn, err error) {
 	var n nullNetConn
 
 	c = &n
-	err = mockFunctionErr
+	err = ErrMockFunction
 
 	m.acceptCount++
 
