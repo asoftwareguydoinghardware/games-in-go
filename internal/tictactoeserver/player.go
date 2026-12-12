@@ -66,7 +66,8 @@ func (p *player) Move() string {
 
 	var row, col int
 	// input as column, row (or x, y) to help humans
-	fmt.Fscanf(p.c, "%d,%d", &col, &row)
+	// if the input fails to scan, then either row or col will maintain its default value of zero.  The Sprintf() that follows will construct an invalid move (-1 for row and/or col) which will be rejected by the main game code.
+	_, _ = fmt.Fscanf(p.c, "%d,%d", &col, &row)
 
 	// output as row, column to be more code friendly
 	move := fmt.Sprintf("%d,%d\n", row-1, col-1)
