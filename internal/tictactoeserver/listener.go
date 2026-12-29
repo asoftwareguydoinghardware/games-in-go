@@ -19,6 +19,10 @@ type config struct {
 	game     func() game
 }
 
+type player0Info struct {
+	conf config
+}
+
 type player1Info struct {
 	c              net.Conn
 	haveSecondConn chan<- struct{}
@@ -39,7 +43,10 @@ func runGames(ctx context.Context, conf config) {
 			return
 		}
 		if first {
-			go player0(localCtx, c, haveSecondConn)
+			p0Info := player0Info{
+				conf: conf,
+			}
+			go player0(localCtx, c, haveSecondConn, p0Info)
 		} else {
 			p1Info := player1Info{
 				c:              c,
@@ -52,8 +59,11 @@ func runGames(ctx context.Context, conf config) {
 	}
 }
 
-func player0(ctx context.Context, c net.Conn, ready <-chan struct{}) {
-	defer c.Close()
+func player0(ctx context.Context, c net.Conn, ready <-chan struct{}, p0Info player0Info) {
+	defer func() {
+		c.Close()
+		p0Info.conf.printf("Error closing net.Conn: %v\n", "mock function")
+	}()
 	msg := "110 You are the initial player; waiting for opponent.\r\n"
 	c.Write([]byte(msg))
 	select {

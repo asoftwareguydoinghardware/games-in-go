@@ -9,6 +9,7 @@ import (
 type nullNetConn struct {
 	simpleWriteHook func()
 	didClose        bool
+	closeError      error
 }
 
 func (*nullNetConn) Read([]byte) (int, error) {
@@ -24,7 +25,7 @@ func (n *nullNetConn) Write(b []byte) (int, error) {
 
 func (n *nullNetConn) Close() error {
 	n.didClose = true
-	return nil
+	return n.closeError
 }
 
 func (*nullNetConn) LocalAddr() (a net.Addr) {
