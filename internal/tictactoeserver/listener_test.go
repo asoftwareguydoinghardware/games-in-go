@@ -773,7 +773,7 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 
 func TestErrFromPlayer0ClosePrintedInGeneral(t *testing.T) {
 	errFoo := errors.New("foo")
-	errors := []error{ErrMockFunction, errFoo}
+	errors := []error{ErrMockFunction, errFoo, nil}
 
 	for _, err := range errors {
 		synctest.Test(t, func(t *testing.T) {
@@ -802,6 +802,14 @@ func TestErrFromPlayer0ClosePrintedInGeneral(t *testing.T) {
 			go runGames(ctx, conf)
 
 			synctest.Sleep(10 * time.Second)
+
+			if err == nil {
+				if have, want := len(fmts), 0; have != want {
+					t.Errorf("Player 0's net.Conn.Close() returned nil, but printf called")
+				}
+
+				return
+			}
 
 			if have, want := len(fmts), 1; have != want {
 				t.Errorf("Player0's net.Conn.Close()'s err status was not passed to conf.printf()")

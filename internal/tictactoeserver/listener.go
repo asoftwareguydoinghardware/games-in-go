@@ -69,7 +69,9 @@ func player0(ctx context.Context, p0Info player0Info) {
 
 	defer func() {
 		err := c.Close()
-		p0Info.conf.printf("Error closing net.Conn: %v\n", err)
+		if err != nil {
+			p0Info.conf.printf("Error closing net.Conn: %v\n", err)
+		}
 	}()
 
 	msg := "110 You are the initial player; waiting for opponent.\r\n"
