@@ -816,7 +816,12 @@ func TestErrFromPlayer0ClosePrintedInGeneral(t *testing.T) {
 				t.Errorf("When printing player 0's net.Conn.Close failure, have %d arguments beyond the format string, want %d", have, want)
 			}
 
-			if have, want := args[0][0], n.closeError.Error(); have != want {
+			if _, ok := args[0][0].(error); !ok {
+				t.Errorf("When printing player 0's net.Conn.Close() failure, second argument is not of type error")
+				return
+			}
+
+			if have, want := args[0][0].(error).Error(), n.closeError.Error(); have != want {
 				t.Errorf("When printing player 0's net.Conn.Close failure, want arg after format to be %q have %q", want, have)
 			}
 		})

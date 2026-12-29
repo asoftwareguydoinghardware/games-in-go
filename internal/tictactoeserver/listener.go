@@ -69,7 +69,7 @@ func player0(ctx context.Context, p0Info player0Info) {
 
 	defer func() {
 		c.Close()
-		p0Info.conf.printf("Error closing net.Conn: %v\n", "mock function")
+		p0Info.conf.printf("Error closing net.Conn: %v\n", errors.New("mock function"))
 	}()
 
 	msg := "110 You are the initial player; waiting for opponent.\r\n"
