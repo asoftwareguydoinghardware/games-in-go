@@ -772,51 +772,55 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 }
 
 func TestErrFromPlayer0ClosePrintedInGeneral(t *testing.T) {
-	synctest.Test(t, func(t *testing.T) {
-		var n nullNetConn
+	errors := []error{ErrMockFunction}
 
-		n.closeError = ErrMockFunction
+	for _, err := range errors {
+		synctest.Test(t, func(t *testing.T) {
+			var n nullNetConn
 
-		listen := mockListen3{
-			connections:       []net.Conn{&n},
-			sleepBeforeAccept: true,
-		}
-		conf := newConfig(&listen)
+			n.closeError = err
 
-		fmts := []string{}
-		args := [][]any{}
-		conf.printf = func(format string, v ...any) {
-			fmts = append(fmts, format)
-			printfArgs := []any{}
-			printfArgs = append(printfArgs, v...)
-			args = append(args, printfArgs)
-		}
+			listen := mockListen3{
+				connections:       []net.Conn{&n},
+				sleepBeforeAccept: true,
+			}
+			conf := newConfig(&listen)
 
-		ctx, cancel := context.WithCancel(context.Background())
-		defer cancel()
-		go runGames(ctx, conf)
+			fmts := []string{}
+			args := [][]any{}
+			conf.printf = func(format string, v ...any) {
+				fmts = append(fmts, format)
+				printfArgs := []any{}
+				printfArgs = append(printfArgs, v...)
+				args = append(args, printfArgs)
+			}
 
-		synctest.Sleep(10 * time.Second)
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			go runGames(ctx, conf)
 
-		if have, want := len(fmts), 1; have != want {
-			t.Errorf("Player0's net.Conn.Close()'s err status was not passed to conf.printf()")
-		}
-		if len(fmts) == 0 {
-			return
-		}
+			synctest.Sleep(10 * time.Second)
 
-		if have, want := fmts[0], "Error closing net.Conn: %v\n"; have != want {
-			t.Errorf("When printing player 0's net.Conn.Close() failure, have a format %q want %q", have, want)
-		}
+			if have, want := len(fmts), 1; have != want {
+				t.Errorf("Player0's net.Conn.Close()'s err status was not passed to conf.printf()")
+			}
+			if len(fmts) == 0 {
+				return
+			}
 
-		if have, want := len(args[0]), 1; have != want {
-			t.Errorf("When printing player 0's net.Conn.Close failure, have %d arguments beyond the format string, want %d", have, want)
-		}
+			if have, want := fmts[0], "Error closing net.Conn: %v\n"; have != want {
+				t.Errorf("When printing player 0's net.Conn.Close() failure, have a format %q want %q", have, want)
+			}
 
-		if have, want := args[0][0], n.closeError.Error(); have != want {
-			t.Errorf("When printing player 0's net.Conn.Close failure, want arg after format to be %q have %q", want, have)
-		}
-	})
+			if have, want := len(args[0]), 1; have != want {
+				t.Errorf("When printing player 0's net.Conn.Close failure, have %d arguments beyond the format string, want %d", have, want)
+			}
+
+			if have, want := args[0][0], n.closeError.Error(); have != want {
+				t.Errorf("When printing player 0's net.Conn.Close failure, want arg after format to be %q have %q", want, have)
+			}
+		})
+	}
 }
 
 var ErrMockFunction = fmt.Errorf("mock function")
