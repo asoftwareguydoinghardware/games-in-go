@@ -772,13 +772,15 @@ func TestAssignPlayerCalledWithPlayerType(t *testing.T) {
 }
 
 func TestErrFromPlayer0ClosePrintedInGeneral(t *testing.T) {
-	errors := []error{ErrMockFunction}
+	errFoo := errors.New("foo")
+	errors := []error{ErrMockFunction, errFoo}
 
 	for _, err := range errors {
 		synctest.Test(t, func(t *testing.T) {
 			var n nullNetConn
 
 			n.closeError = err
+			t.Logf("testing error %v\n", err)
 
 			listen := mockListen3{
 				connections:       []net.Conn{&n},
