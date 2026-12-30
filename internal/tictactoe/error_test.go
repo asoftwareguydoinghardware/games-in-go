@@ -32,7 +32,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	}
 	badMoves := []testCase{
 		{move: "", wantErrorCode: BadFormat, wantMsgComponents: []string{`Sscanf("") did not recognize input as two integers.`}},
-		{move: "fred", wantErrorCode: BadFormat},
+		{move: "fred", wantErrorCode: BadFormat, wantMsgComponents: []string{`Sscanf("fred") did not recognize input: expected integer.`}},
 		{move: "5,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "5", "valid range is [0..2]"}},
 		{move: "6,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "6", "valid range is [0..2]"}},
 		{move: "0,5", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "5", "valid range is [0..2]"}},
