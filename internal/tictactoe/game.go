@@ -143,7 +143,8 @@ func (g *Game) validateMove(move string) (err error) {
 	}
 
 	if row >= 3 || row <= -1 {
-		return MoveError{Code: BadRow}
+		msg := fmt.Sprintf("Bad row 5, valid range is [0..2]")
+		return MoveError{Code: BadRow, Msg: StatusMsg(msg)}
 	}
 	if col >= 3 || col <= -1 {
 		return MoveError{Code: BadCol}

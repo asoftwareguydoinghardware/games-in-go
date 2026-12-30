@@ -2,6 +2,7 @@ package tictactoe
 
 import (
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -32,7 +33,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 	badMoves := []testCase{
 		{move: "", wantErrorCode: BadFormat},
 		{move: "fred", wantErrorCode: BadFormat},
-		{move: "5,0", wantErrorCode: BadRow},
+		{move: "5,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "5", "valid range is [0..2]"}},
 		{move: "0,5", wantErrorCode: BadCol},
 	}
 
@@ -51,6 +52,12 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 
 			if have, want := me.Code, tc.wantErrorCode; tc.wantErrorCode != 0 && have != want {
 				t.Errorf("validateMove(%q)'s MoveError.Code = %d want %d", move, have, want)
+			}
+
+			for _, want := range tc.wantMsgComponents {
+				if !strings.Contains(string(me.Msg), want) {
+					t.Errorf("validateMove(%q)'s MoveError.Msg = %q, want to contain %q", move, me.Msg, want)
+				}
 			}
 		})
 	}
