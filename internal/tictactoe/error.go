@@ -16,5 +16,9 @@ const (
 )
 
 func (m MoveError) Error() (str string) {
-	return "100 foo"
+	if m.Code == 100 {
+		return "100 foo"
+	} else {
+		return "200 bar"
+	}
 }

@@ -83,6 +83,7 @@ func TestErrorReturnsCodeAndMsg(t *testing.T) {
 	}
 	testCases := []testCase{
 		{code: 100, msg: "foo", want: "100 foo"},
+		{code: 200, msg: "bar", want: "200 bar"},
 	}
 
 	var me MoveError
