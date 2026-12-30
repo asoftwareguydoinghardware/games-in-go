@@ -2,9 +2,11 @@ package tictactoe
 
 type MoveError struct {
 	Code StatusCode
+	Msg  StatusMsg
 }
 
 type StatusCode int
+type StatusMsg string
 
 const (
 	BadFormat      StatusCode = 400

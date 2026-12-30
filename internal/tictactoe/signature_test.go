@@ -79,6 +79,7 @@ func TestTypeMoveErrorImplementsErrorInteface(t *testing.T) {
 func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 	var err ttt.MoveError
 	var _ = struct{x ttt.StatusCode}{err.Code}
+	var _ = struct{ x ttt.StatusMsg }{err.Msg}
 }
 
 func TestHaveKeyConstants(t *testing.T) {
