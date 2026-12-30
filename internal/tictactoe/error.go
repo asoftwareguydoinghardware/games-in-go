@@ -16,5 +16,5 @@ const (
 )
 
 func (m MoveError) Error() (str string) {
-	return
+	return "100 foo"
 }

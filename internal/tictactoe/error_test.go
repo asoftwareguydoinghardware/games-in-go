@@ -74,3 +74,25 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 		})
 	}
 }
+
+func TestErrorReturnsCodeAndMsg(t *testing.T) {
+	type testCase struct {
+		code StatusCode
+		msg  StatusMsg
+		want string
+	}
+	testCases := []testCase{
+		{code: 100, msg: "foo", want: "100 foo"},
+	}
+
+	var me MoveError
+
+	for _, tc := range testCases {
+		me.Code = tc.code
+		me.Msg = tc.msg
+
+		if have, want := me.Error(), tc.want; have != want {
+			t.Errorf("For MoveError with Code %d and Msg %q want Error() = %q, have %q", me.Code, me.Msg, want, have)
+		}
+	}
+}
