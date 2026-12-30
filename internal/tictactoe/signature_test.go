@@ -7,7 +7,7 @@ import (
 )
 
 func TestNewExists(t *testing.T) {
-	var _ = struct{g *ttt.Game}{ttt.New()}
+	var _ = struct{ g *ttt.Game }{ttt.New()}
 }
 
 func TestAssignPlayerContextExists(t *testing.T) {
@@ -78,7 +78,7 @@ func TestTypeMoveErrorImplementsErrorInteface(t *testing.T) {
 
 func TestTypeMoveErrorHasCodeMember(t *testing.T) {
 	var err ttt.MoveError
-	var _ = struct{x ttt.StatusCode}{err.Code}
+	var _ = struct{ x ttt.StatusCode }{err.Code}
 	var _ = struct{ x ttt.StatusMsg }{err.Msg}
 }
 
