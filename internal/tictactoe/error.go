@@ -16,9 +16,14 @@ const (
 )
 
 func (m MoveError) Error() (str string) {
-	if m.Code == 100 {
+	switch m.Code {
+	case 100:
 		return "100 foo"
-	} else {
+	case 200:
 		return "200 bar"
+	case 201:
+		return "201 foobar"
 	}
+	return ""
+
 }
