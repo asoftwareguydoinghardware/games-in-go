@@ -90,16 +90,6 @@ func testBadMove(t *testing.T, tc badMoveTestCase) {
 	}
 }
 
-func listFromArray(array []string) moveList {
-	list := make(moveList, len(array))
-	for i, v := range array {
-		list[i].move = v
-		list[i].good = true
-	}
-
-	return list
-}
-
 func addBadMoveToList(list moveList, badData badMoveTestCase) moveList {
 	badEntry := move{move: badData.move, good: false}
 	initial := list[:badData.index]

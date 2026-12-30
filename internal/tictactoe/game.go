@@ -3,7 +3,6 @@ package tictactoe
 import "context"
 import "fmt"
 import "io"
-import "errors"
 
 type ownerId int
 
@@ -12,8 +11,6 @@ const (
 	player0
 	player1
 )
-
-var errBadMove = errors.New("bad move")
 
 type Game struct {
 	players       [2]Player
