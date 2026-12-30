@@ -45,6 +45,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 		{move: "0,5", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "5", "valid range is [0..2]"}},
 		{move: "0,6", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "6", "valid range is [0..2]"}},
 		{move: "1,\n2", wantErrorCode: BadFormat, wantMsgComponents: []string{fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", "1,\n2", newlineErr)}},
+		{move: "1,2x", wantErrorCode: BadFormat, wantMsgComponents: []string{`Sscanf("1,2x") did not recognize input: extra characters after column value.`}},
 	}
 
 	for _, tc := range badMoves {

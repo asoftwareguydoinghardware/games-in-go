@@ -139,6 +139,10 @@ func (g *Game) validateMove(move string) (err error) {
 		msg := fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", move, err)
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
 	}
+	if n == 3 {
+		msg := `Sscanf("1,2x") did not recognize input: extra characters after column value.`
+		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
+	}
 	if n != 2 {
 		msg := `Sscanf("") did not recognize input as two integers.`
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
