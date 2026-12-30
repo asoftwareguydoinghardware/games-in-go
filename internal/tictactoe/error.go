@@ -1,5 +1,7 @@
 package tictactoe
 
+import "fmt"
+
 type MoveError struct {
 	Code StatusCode
 	Msg  StatusMsg
@@ -16,14 +18,5 @@ const (
 )
 
 func (m MoveError) Error() (str string) {
-	switch m.Code {
-	case 100:
-		return "100 foo"
-	case 200:
-		return "200 bar"
-	case 201:
-		return "201 foobar"
-	}
-	return ""
-
+	return fmt.Sprintf("%d %s", m.Code, m.Msg)
 }

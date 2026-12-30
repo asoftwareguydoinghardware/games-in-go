@@ -85,6 +85,7 @@ func TestErrorReturnsCodeAndMsg(t *testing.T) {
 		{code: 100, msg: "foo", want: "100 foo"},
 		{code: 200, msg: "bar", want: "200 bar"},
 		{code: 201, msg: "foobar", want: "201 foobar"},
+		{code: 201, msg: "gotcha!", want: "201 gotcha!"},
 	}
 
 	var me MoveError
