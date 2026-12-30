@@ -17,8 +17,10 @@ type Game struct {
 	initialPlayer int
 	squareOwner   [3][3]ownerId
 
-	// to enable testing interaction of validateMove() and RejectMove()
+	// To enable testing interaction of validateMove() and RejectMove(),
+	// and otherwise "fine-tune" control of g.Play().
 	validateMoveFn func(m string) (err error)
+	doneFn         func() bool
 }
 
 type Player interface {
@@ -35,6 +37,7 @@ func New() (game *Game) {
 	var g Game
 
 	g.validateMoveFn = g.validateMove
+	g.doneFn = g.done
 
 	return &g
 }
@@ -54,7 +57,7 @@ func (g *Game) Play(ctx context.Context) {
 
 	playerInd := g.initialPlayer
 
-	for !g.done() {
+	for !g.doneFn() {
 		var owner ownerId
 
 		move := g.players[playerInd].Move()
