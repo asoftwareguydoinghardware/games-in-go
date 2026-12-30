@@ -133,8 +133,8 @@ func (g *Game) markSquareOccupied(move string, owner ownerId) {
 
 func (g *Game) validateMove(move string) (err error) {
 	var row, col int
-	var junk byte
-	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, &junk)
+
+	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, new(byte))
 	if err != nil && err != io.EOF {
 		msg := fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", move, err)
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
