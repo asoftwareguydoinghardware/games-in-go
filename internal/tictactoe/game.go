@@ -136,7 +136,7 @@ func (g *Game) validateMove(move string) (err error) {
 	var junk byte
 	n, err := fmt.Sscanf(move, "%d,%d%c", &row, &col, &junk)
 	if err != nil && err != io.EOF {
-		msg := `Sscanf("fred") did not recognize input: expected integer.`
+		msg := fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", move, err)
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
 	}
 	if n != 2 {

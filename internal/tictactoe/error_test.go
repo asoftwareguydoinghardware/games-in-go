@@ -2,6 +2,7 @@ package tictactoe
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -30,13 +31,20 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 		wantErrorCode     StatusCode
 		wantMsgComponents []string
 	}
+
+	const format = "%d,%d%c"
+
+	_, fredErr := fmt.Sscanf("fred", format, new(int), new(int), new(byte))
+	_, newlineErr := fmt.Sscanf("1,\n2", format, new(int), new(int), new(byte))
+
 	badMoves := []testCase{
 		{move: "", wantErrorCode: BadFormat, wantMsgComponents: []string{`Sscanf("") did not recognize input as two integers.`}},
-		{move: "fred", wantErrorCode: BadFormat, wantMsgComponents: []string{`Sscanf("fred") did not recognize input: expected integer.`}},
+		{move: "fred", wantErrorCode: BadFormat, wantMsgComponents: []string{fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", "fred", fredErr)}},
 		{move: "5,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "5", "valid range is [0..2]"}},
 		{move: "6,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "6", "valid range is [0..2]"}},
 		{move: "0,5", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "5", "valid range is [0..2]"}},
 		{move: "0,6", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "6", "valid range is [0..2]"}},
+		{move: "1,\n2", wantErrorCode: BadFormat, wantMsgComponents: []string{fmt.Sprintf("Sscanf(%q) did not recognize input: %v.", "1,\n2", newlineErr)}},
 	}
 
 	for _, tc := range badMoves {
