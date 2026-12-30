@@ -16,6 +16,9 @@ type Game struct {
 	players       [2]Player
 	initialPlayer int
 	squareOwner   [3][3]ownerId
+
+	// to enable testing interaction of validateMove() and RejectMove()
+	validateMoveFn func(m string) (err error)
 }
 
 type Player interface {
@@ -30,6 +33,8 @@ type Player interface {
 
 func New() (game *Game) {
 	var g Game
+
+	g.validateMoveFn = g.validateMove
 
 	return &g
 }
@@ -59,7 +64,7 @@ func (g *Game) Play(ctx context.Context) {
 			owner = player1
 		}
 		for {
-			if err := g.validateMove(move); err == nil {
+			if err := g.validateMoveFn(move); err == nil {
 				break
 			}
 			g.players[playerInd].RejectMove(0, "")
