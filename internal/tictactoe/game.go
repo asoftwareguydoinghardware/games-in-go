@@ -139,7 +139,8 @@ func (g *Game) validateMove(move string) (err error) {
 		return MoveError{Code: BadFormat}
 	}
 	if n != 2 {
-		return MoveError{Code: BadFormat}
+		msg := `Sscanf("") did not recognize input as two integers.`
+		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
 	}
 
 	if row >= 3 || row <= -1 {
