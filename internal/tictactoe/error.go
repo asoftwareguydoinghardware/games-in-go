@@ -18,5 +18,5 @@ const (
 )
 
 func (m MoveError) Error() (str string) {
-	return fmt.Sprintf("%d %s", m.Code, m.Msg)
+	return fmt.Sprintf("%03d %s", m.Code, m.Msg)
 }
