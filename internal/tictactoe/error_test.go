@@ -35,7 +35,7 @@ func TestValidateMoveReturnsMoveErrorForBadlyFormattedMoves(t *testing.T) {
 		{move: "fred", wantErrorCode: BadFormat},
 		{move: "5,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "5", "valid range is [0..2]"}},
 		{move: "6,0", wantErrorCode: BadRow, wantMsgComponents: []string{"Bad row", "6", "valid range is [0..2]"}},
-		{move: "0,5", wantErrorCode: BadCol},
+		{move: "0,5", wantErrorCode: BadCol, wantMsgComponents: []string{"Bad column", "5", "valid range is [0..2]"}},
 	}
 
 	for _, tc := range badMoves {
