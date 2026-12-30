@@ -140,7 +140,7 @@ func (g *Game) validateMove(move string) (err error) {
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
 	}
 	if n == 3 {
-		msg := `Sscanf("1,2x") did not recognize input: extra characters after column value.`
+		msg := fmt.Sprintf("Sscanf(%q) did not recognize input: extra characters after column value.", move)
 		return MoveError{Code: BadFormat, Msg: StatusMsg(msg)}
 	}
 	if n != 2 {
